@@ -1,13 +1,14 @@
 /**
  * Cinema Fox — "ماذا نشاهد اليوم؟"
- * Infinite Live-Server Auto-Spinning Wheel + Fun Upbeat Music & SFX + Full Poster/Rating/Arabic Story
+ * American Movies ONLY • Endless Hollywood Catalog • Auto-Spinning Wheel • Fun Upbeat Music & SFX
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const API_BASE = 'https://cinemafox-api.vercel.app';
+  const CINEMAFOX_API = 'https://cinemafox-api.vercel.app';
+  const YTS_API = 'https://yts.lt/api/v2/list_movies.json';
 
   // =========================================================================
-  // 1. FUN UPBEAT ARCADE/CINEMA MUSIC & SFX ENGINE (Auto-Start, No Mute UI)
+  // 1. FUN UPBEAT MUSIC & SFX ENGINE (Auto-Start, No Mute Controls)
   // =========================================================================
   class FunCinemaAudio {
     constructor() {
@@ -44,7 +45,6 @@ document.addEventListener('DOMContentLoaded', () => {
       this.masterGain.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.9);
       this.masterGain.connect(ctx.destination);
 
-      // Playful upbeat major-pentatonic game-show groove (C - Am - F - G)
       const melody = [
         523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33,
         440.0, 523.25, 659.25, 523.25, 783.99, 659.25, 523.25, 440.0,
@@ -61,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const now = this.ctx.currentTime;
         const i = this.step;
 
-        // Bouncy marimba-like lead note
         const mFreq = melody[i % melody.length];
         const osc = this.ctx.createOscillator();
         const g = this.ctx.createGain();
@@ -75,7 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
         osc.start(now);
         osc.stop(now + 0.24);
 
-        // Funky bass pulse on every 2nd step
         if (i % 2 === 0) {
           const bFreq = bass[Math.floor(i / 2) % bass.length];
           const bOsc = this.ctx.createOscillator();
@@ -95,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
           bOsc.stop(now + 0.36);
         }
 
-        // Light shaker/hi-hat pulse on off-beats
         if (i % 2 === 1) {
           const bufferSize = Math.floor(this.ctx.sampleRate * 0.03);
           const noiseBuf = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
@@ -161,8 +158,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const audio = new FunCinemaAudio();
-
-  // Attempt immediate autoplay + unlock automatically on first pointer/key interaction anywhere
   function unlockAudio() {
     audio.startFunMusic();
   }
@@ -232,103 +227,142 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 3. INFINITE MOVIE/SERIES/ANIME POOL FROM CINEMA FOX LIVE SERVER
+  // 3. ENDLESS AMERICAN MOVIES ONLY ENGINE (79,000+ YTS EN Movies + Hollywood Filter)
   // =========================================================================
-  const DISCOVERY_KEYWORDS = [
-    'action', 'love', 'dark', 'night', 'king', 'war', 'dead', 'last', 'world', 'blood',
-    'shadow', 'time', 'space', 'fire', 'dragon', 'hero', 'spider', 'batman', 'star', 'ghost',
-    'man', 'girl', 'boy', 'game', 'house', 'city', 'magic', 'secret', 'killer', 'detective',
-    'monster', 'pirate', 'samurai', 'alien', 'future', 'dream', 'story', 'legend', 'hunter', 'wolf',
-    'black', 'red', 'white', 'blue', 'gold', 'iron', 'storm', 'winter', 'summer', 'island',
-    'escape', 'revenge', 'mission', 'agent', 'police', 'crime', 'prison', 'family', 'school', 'high',
-    'super', 'power', 'soul', 'heart', 'mind', 'angel', 'demon', 'vampire', 'zombie', 'ninja',
-    'knight', 'queen', 'prince', 'empire', 'kingdom', 'sword', 'gun', 'fast', 'speed', 'road',
-    'ocean', 'earth', 'moon', 'sun', 'sky', 'light', 'lost', 'found', 'broken', 'wild',
-    'crazy', 'funny', 'happy', 'life', 'death', 'hell', 'heaven', 'god', 'devil', 'curse',
-    'tokyo', 'seoul', 'london', 'paris', 'new york', 'rome', 'american', 'korean', 'anime', 'cartoon',
-    'marvel', 'disney', 'pixar', 'harry', 'lord', 'matrix', 'john', 'jack', 'tom', 'doctor',
-    '2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018', '2016', '2014', '2010',
-    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 's', 't', 'v', 'w'
+  const GENRE_AR_MAP = {
+    Action: 'أكشن',
+    Adventure: 'مغامرات',
+    Comedy: 'كوميديا',
+    Crime: 'جريمة',
+    Drama: 'دراما',
+    Fantasy: 'فانتازيا',
+    Horror: 'رعب',
+    Mystery: 'غموض',
+    Romance: 'رومانسي',
+    'Sci-Fi': 'خيال علمي',
+    Thriller: 'إثارة وتشويق',
+    War: 'حرب',
+    Western: 'ويسترن',
+    Biography: 'سيرة ذاتية',
+    History: 'تاريخي',
+    Sport: 'رياضة',
+    Family: 'عائلي',
+    Music: 'موسيقي',
+    Musical: 'موسيقي'
+  };
+
+  const BANNED_GENRES = new Set(['Animation', 'Anime', 'Documentary', 'Short', 'Talk-Show', 'Reality-TV', 'News', 'Adult', 'Erotic']);
+  const BANNED_TITLE_RE = /\b(season|s0\d|episode|anime|bollywood|hindi|tamil|telugu|malayalam|punjabi|korean|kdrama|cdrama|turkish|arabic|dubbed|subbed|porn|xxx|erotic|nude|sex|shit|fuck|stripper|playboy|lust|lesbian|gay|bhabhi)\b/i;
+  const NON_LATIN_RE = /[^\u0000-\u024F\u2000-\u206F]/;
+
+  const HOLLYWOOD_SEED = [
+    {
+      title: 'Interstellar',
+      year: '2014',
+      rating: '8.7',
+      genres: ['Sci-Fi', 'Drama', 'Adventure'],
+      poster: 'assets/images/poster_interstellar_hd.jpg',
+      storyEn: 'When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot is tasked to pilot a spacecraft, along with a team of researchers, to find a new planet for humans.'
+    },
+    {
+      title: 'Oppenheimer',
+      year: '2023',
+      rating: '8.4',
+      genres: ['Biography', 'Drama', 'History'],
+      poster: 'assets/images/poster_oppenheimer_hd.jpg',
+      storyEn: 'The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb during World War II.'
+    }
   ];
 
-  const poolMap = new Map(); // subjectId or title -> item
+  const poolMap = new Map();
   let poolArray = [];
-  let usedKeywordIdx = new Set();
-  const detailCache = new Map();
+  const usedPages = new Set();
   const storyArCache = new Map();
+  const SORT_MODES = ['download_count', 'like_count', 'rating', 'year', 'date_added', 'title'];
+  const GENRE_FILTERS = ['', 'action', 'thriller', 'sci-fi', 'crime', 'drama', 'horror', 'adventure', 'comedy', 'mystery'];
 
-  const poolCounterText = document.getElementById('poolCounterText');
-
-  function addItemToPool(item) {
-    if (!item || !item.title) return;
-    const key = item.subjectId ? `sid:${item.subjectId}` : `t:${item.title.toLowerCase()}`;
-    if (poolMap.has(key)) return;
-    poolMap.set(key, item);
-    poolArray.push(item);
+  function translateGenres(genresArr) {
+    if (!Array.isArray(genresArr) || genresArr.length === 0) return 'سينما هوليوود';
+    return genresArr
+      .slice(0, 3)
+      .map(g => GENRE_AR_MAP[g] || g)
+      .join(' • ');
   }
 
-  function updatePoolCounter() {
-    if (!poolCounterText) return;
-    if (poolArray.length > 0) {
-      poolCounterText.textContent = `أكثر من ${poolArray.length.toLocaleString('en-US')}+ عمل جاهز ويتجدد باستمرار من آلاف الأعمال على سيرفر سينما فوكس`;
+  function isPureAmericanMovie(m) {
+    if (!m || !m.title) return false;
+    // Must be English language only
+    if (m.language && String(m.language).toLowerCase() !== 'en') return false;
+    // Must use clean Latin/English title (no non-English scripts)
+    if (NON_LATIN_RE.test(m.title)) return false;
+    if (BANNED_TITLE_RE.test(m.title)) return false;
+    // Must have real poster and story
+    const cover = m.large_cover_image || m.medium_cover_image || m.poster || '';
+    if (!cover) return false;
+    // Exclude animation, anime, documentaries
+    const genres = Array.isArray(m.genres) ? m.genres : [];
+    for (const g of genres) {
+      if (BANNED_GENRES.has(g)) return false;
     }
+    // Modern & classic Hollywood quality floor
+    const yr = Number(m.year) || 0;
+    if (yr > 0 && yr < 1980) return false;
+    const rt = Number(m.rating) || 0;
+    if (rt > 0 && rt < 6.0) return false;
+    const desc = (m.description_full || m.summary || m.synopsis || '');
+    if (/\b(erotic|porn|xxx|nudity|stripper)\b/i.test(desc)) return false;
+    return true;
   }
 
-  async function harvestHomeFeed() {
-    try {
-      const res = await fetch(`${API_BASE}/api/home`);
-      if (!res.ok) return;
-      const data = await res.json();
-      (data.banners || []).forEach(addItemToPool);
-      (data.shelves || []).forEach(shelf => {
-        (shelf.items || []).forEach(addItemToPool);
-      });
-      updatePoolCounter();
-    } catch (_) {}
+  function addMovieToPool(movie) {
+    if (!movie || !movie.title) return;
+    const key = `${movie.title.toLowerCase()}_${movie.year || ''}`;
+    if (poolMap.has(key)) return;
+    poolMap.set(key, movie);
+    poolArray.push(movie);
   }
 
-  async function harvestRandomKeywords(batchCount = 3) {
+  async function fetchYtsAmericanBatch(batchCount = 3, wideRange = false) {
     const tasks = [];
     for (let i = 0; i < batchCount; i++) {
-      if (usedKeywordIdx.size >= DISCOVERY_KEYWORDS.length) usedKeywordIdx.clear();
-      let idx = Math.floor(Math.random() * DISCOVERY_KEYWORDS.length);
-      while (usedKeywordIdx.has(idx)) {
-        idx = (idx + 1) % DISCOVERY_KEYWORDS.length;
-      }
-      usedKeywordIdx.add(idx);
-      const kw = DISCOVERY_KEYWORDS[idx];
+      const sortBy = wideRange
+        ? SORT_MODES[Math.floor(Math.random() * SORT_MODES.length)]
+        : (i % 2 === 0 ? 'download_count' : 'like_count');
+      const genreParam = GENRE_FILTERS[Math.floor(Math.random() * GENRE_FILTERS.length)];
+      const maxPage = wideRange ? (genreParam ? 220 : 650) : (genreParam ? 45 : 140);
+      let page = 1 + Math.floor(Math.random() * maxPage);
+      const pageKey = `${sortBy}:${genreParam}:${page}`;
+      if (usedPages.has(pageKey)) page = 1 + Math.floor(Math.random() * maxPage);
+      usedPages.add(pageKey);
+
+      const url = `${YTS_API}?limit=50&page=${page}&sort_by=${sortBy}&minimum_rating=6${genreParam ? `&genre=${genreParam}` : ''}`;
       tasks.push(
-        fetch(`${API_BASE}/api/search?q=${encodeURIComponent(kw)}`)
+        fetch(url)
           .then(r => (r.ok ? r.json() : null))
-          .then(d => {
-            if (d && Array.isArray(d.results)) {
-              d.results.forEach(addItemToPool);
-            }
+          .then(json => {
+            const movies = json?.data?.movies || [];
+            movies.forEach(m => {
+              if (!isPureAmericanMovie(m)) return;
+              const desc = (m.description_full || m.summary || m.synopsis || '').trim();
+              addMovieToPool({
+                title: m.title_english || m.title,
+                year: String(m.year || '2024'),
+                rating: Number(m.rating) > 0 ? Number(m.rating).toFixed(1) : '7.5',
+                genres: Array.isArray(m.genres) ? m.genres : [],
+                poster: m.large_cover_image || m.medium_cover_image,
+                backdrop: m.background_image_original || m.background_image || m.large_cover_image,
+                storyEn: desc
+              });
+            });
           })
           .catch(() => {})
       );
     }
     await Promise.all(tasks);
-    updatePoolCounter();
-  }
-
-  async function harvestSimilar(subjectId) {
-    if (!subjectId) return;
-    try {
-      const res = await fetch(`${API_BASE}/api/similar?subjectId=${encodeURIComponent(subjectId)}`);
-      if (!res.ok) return;
-      const d = await res.json();
-      const list = d.results || d.items || d.data || [];
-      if (Array.isArray(list)) {
-        list.forEach(addItemToPool);
-        updatePoolCounter();
-      }
-    } catch (_) {}
   }
 
   async function translateStoryToArabic(text) {
     if (!text) return '';
-    // Already Arabic?
     if (/[\u0600-\u06FF]/.test(text)) return text;
     if (storyArCache.has(text)) return storyArCache.get(text);
 
@@ -348,56 +382,30 @@ document.addEventListener('DOMContentLoaded', () => {
     return clipped;
   }
 
-  async function fetchFullMovieDetails(item) {
-    if (!item) return null;
-    let sid = item.subjectId || '';
-    let detailPath = item.detailPath || '';
-
-    // If item came from fallback list without subjectId, resolve it via /api/search
-    if (!sid && item.title) {
-      try {
-        const sRes = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(item.title)}`);
-        if (sRes.ok) {
-          const sData = await sRes.json();
-          const match = (sData.results || []).find(r => r && r.subjectId);
-          if (match) {
-            sid = match.subjectId;
-            detailPath = match.detailPath || '';
-            item.subjectId = sid;
-            item.poster = match.poster || item.poster;
-            item.backdrop = match.backdrop || item.backdrop;
-            item.rating = match.rating || item.rating;
-            item.releaseYear = match.releaseYear || item.releaseYear;
-            item.genre = match.genre || item.genre;
-            item.isSeries = match.isSeries;
-          }
-        }
-      } catch (_) {}
-    }
-
-    if (!sid) return item;
-    if (detailCache.has(sid)) return detailCache.get(sid);
-
+  // Fallback poster/story enrichment from Cinema Fox API if a movie lacks story or image fails
+  async function enrichMovieIfNeeded(movie) {
+    if (!movie) return movie;
+    if (movie.storyEn && movie.storyEn.length >= 30 && movie.poster) return movie;
     try {
-      const dRes = await fetch(
-        `${API_BASE}/api/detail?subjectId=${encodeURIComponent(sid)}&detailPath=${encodeURIComponent(detailPath)}`
-      );
+      const sRes = await fetch(`${CINEMAFOX_API}/api/search?q=${encodeURIComponent(movie.title)}`);
+      if (!sRes.ok) return movie;
+      const sJson = await sRes.json();
+      const match = (sJson.results || []).find(r => r && !r.isSeries && r.subjectId);
+      if (!match) return movie;
+
+      if (!movie.poster && match.poster) movie.poster = match.poster;
+      const dRes = await fetch(`${CINEMAFOX_API}/api/detail?subjectId=${encodeURIComponent(match.subjectId)}`);
       if (dRes.ok) {
         const dJson = await dRes.json();
-        if (dJson && dJson.data) {
-          const merged = {
-            ...item,
-            ...dJson.data,
-            poster: dJson.data.poster || item.poster,
-            backdrop: dJson.data.backdrop || item.backdrop || dJson.data.poster
-          };
-          detailCache.set(sid, merged);
-          return merged;
+        if (dJson?.data?.synopsis && (!movie.storyEn || movie.storyEn.length < 30)) {
+          movie.storyEn = dJson.data.synopsis;
+        }
+        if (dJson?.data?.poster && !movie.poster) {
+          movie.poster = dJson.data.poster;
         }
       }
     } catch (_) {}
-
-    return item;
+    return movie;
   }
 
   // =========================================================================
@@ -426,9 +434,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentAngle = 0;
   let isSpinning = false;
   let activeWinnerToken = 0;
-  let autoSpinCountdownStart = 0;
   let autoSpinPausedByHover = false;
   let autoSpinRafId = null;
+  let recentShown = new Set();
 
   const sliceColors = [
     '#D9232E', '#17171D', '#E52B34', '#22222A',
@@ -439,18 +447,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function pickFreshWheelSegments() {
     if (poolArray.length === 0) return;
-    // Prefer items that have a real poster
-    const withPosters = poolArray.filter(it => it.poster || it.cover);
-    const source = withPosters.length >= SLICE_COUNT ? withPosters : poolArray;
+    // Prioritize unshown movies so spins stay fresh endlessly
+    let candidates = poolArray.filter(m => !recentShown.has(m.title));
+    if (candidates.length < SLICE_COUNT) {
+      recentShown.clear();
+      candidates = poolArray;
+    }
     const picked = [];
     const used = new Set();
     let safety = 0;
-    while (picked.length < SLICE_COUNT && picked.length < source.length && safety < 200) {
+    while (picked.length < SLICE_COUNT && picked.length < candidates.length && safety < 250) {
       safety++;
-      const idx = Math.floor(Math.random() * source.length);
+      const idx = Math.floor(Math.random() * candidates.length);
       if (!used.has(idx)) {
         used.add(idx);
-        picked.push(source[idx]);
+        picked.push(candidates[idx]);
       }
     }
     wheelSegments = picked;
@@ -473,7 +484,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     wheelCtx.clearRect(0, 0, w, h);
 
-    // Metallic gold outer rim
     wheelCtx.save();
     wheelCtx.beginPath();
     wheelCtx.arc(cx, cy, radius + 10, 0, Math.PI * 2);
@@ -498,7 +508,6 @@ document.addEventListener('DOMContentLoaded', () => {
       wheelCtx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
       wheelCtx.stroke();
 
-      // Golden peg on rim
       const pegX = cx + Math.cos(startAngle) * (radius - 7);
       const pegY = cy + Math.sin(startAngle) * (radius - 7);
       wheelCtx.beginPath();
@@ -506,7 +515,6 @@ document.addEventListener('DOMContentLoaded', () => {
       wheelCtx.fillStyle = '#FFD166';
       wheelCtx.fill();
 
-      // Slice text
       wheelCtx.save();
       wheelCtx.translate(cx, cy);
       wheelCtx.rotate(startAngle + arc / 2);
@@ -560,30 +568,41 @@ document.addEventListener('DOMContentLoaded', () => {
     autoSpinRafId = requestAnimationFrame(tick);
   }
 
-  async function showWinnerDetails(rawItem) {
+  async function showWinnerMovie(movie) {
     const token = ++activeWinnerToken;
-    if (!rawItem) return;
+    if (!movie) return;
+    recentShown.add(movie.title);
 
-    const initialPoster = rawItem.poster || rawItem.cover || 'assets/images/logo.png';
-    const typeAr = rawItem.isSeries ? 'مسلسل' : (rawItem.catAr || 'فيلم');
-    const year = rawItem.releaseYear || rawItem.year || '2026';
-    const ratingVal = Number(rawItem.rating);
-    const ratingStr = !isNaN(ratingVal) && ratingVal > 0 ? ratingVal.toFixed(1) : '8.2';
+    const poster = movie.poster || 'assets/images/poster_interstellar_hd.jpg';
+    const backdrop = movie.backdrop || poster;
+    const genresAr = translateGenres(movie.genres);
 
-    if (winnerStatusPill) winnerStatusPill.textContent = `اختيار السهرة • ${typeAr}`;
-    if (winnerYearPill) winnerYearPill.textContent = year;
-    if (winnerRatingPill) winnerRatingPill.textContent = `★ ${ratingStr}`;
-    if (winnerTitle) winnerTitle.textContent = rawItem.title;
-    if (winnerMeta) winnerMeta.textContent = `${typeAr} • ${rawItem.genre || 'دراما وتشويق'} • ${year}`;
+    if (winnerStatusPill) winnerStatusPill.textContent = 'فيلم أمريكي';
+    if (winnerYearPill) winnerYearPill.textContent = movie.year || '2024';
+    if (winnerRatingPill) winnerRatingPill.textContent = `★ ${movie.rating || '7.5'}`;
+    if (winnerTitle) winnerTitle.textContent = movie.title;
+    if (winnerMeta) winnerMeta.textContent = `${genresAr} • ${movie.year || '2024'}`;
     if (winnerPosterImg) {
-      winnerPosterImg.src = initialPoster;
-      winnerPosterImg.alt = rawItem.title;
+      winnerPosterImg.onerror = async () => {
+        winnerPosterImg.onerror = null;
+        // Fallback to Cinema Fox poster if image CDN fails
+        try {
+          const r = await fetch(`${CINEMAFOX_API}/api/search?q=${encodeURIComponent(movie.title)}`);
+          const d = await r.json();
+          const m = (d.results || []).find(x => x && !x.isSeries && x.poster);
+          winnerPosterImg.src = m ? m.poster : 'assets/images/poster_interstellar_hd.jpg';
+        } catch (_) {
+          winnerPosterImg.src = 'assets/images/poster_interstellar_hd.jpg';
+        }
+      };
+      winnerPosterImg.src = poster;
+      winnerPosterImg.alt = movie.title;
     }
-    if (stageBackdrop && initialPoster) {
-      stageBackdrop.style.backgroundImage = `url('${initialPoster}')`;
+    if (stageBackdrop && backdrop) {
+      stageBackdrop.style.backgroundImage = `url('${backdrop}')`;
     }
     if (winnerStory) {
-      winnerStory.textContent = 'جاري جلب قصة العمل الكاملة وتفاصيله من سيرفر سينما فوكس...';
+      winnerStory.textContent = 'جاري تجهيز قصة الفيلم...';
     }
     if (winnerCard) {
       winnerCard.classList.remove('winner-flash');
@@ -591,43 +610,21 @@ document.addEventListener('DOMContentLoaded', () => {
       winnerCard.classList.add('winner-flash');
     }
 
-    // Fetch rich details + full synopsis from Cinema Fox server
-    const details = await fetchFullMovieDetails(rawItem);
-    if (token !== activeWinnerToken || !details) return;
+    const enriched = await enrichMovieIfNeeded(movie);
+    if (token !== activeWinnerToken) return;
 
-    const finalPoster = details.poster || initialPoster;
-    const finalBackdrop = details.backdrop || finalPoster;
-    const finalRating = Number(details.rating);
-    const finalRatingStr = !isNaN(finalRating) && finalRating > 0 ? finalRating.toFixed(1) : ratingStr;
-    const finalYear = details.releaseYear || year;
-    const finalType = details.isSeries ? 'مسلسل' : 'فيلم';
-    const seasonsTxt = details.isSeries && details.totalSeasons > 0 ? ` • ${details.totalSeasons} مواسم` : '';
-
-    if (winnerStatusPill) winnerStatusPill.textContent = `اختيار السهرة • ${finalType}`;
-    if (winnerYearPill) winnerYearPill.textContent = finalYear;
-    if (winnerRatingPill) winnerRatingPill.textContent = `★ ${finalRatingStr}`;
-    if (winnerTitle) winnerTitle.textContent = details.title || rawItem.title;
-    if (winnerMeta) winnerMeta.textContent = `${finalType}${seasonsTxt} • ${details.genre || rawItem.genre || 'سينما عالمية'} • ${finalYear}`;
-    if (winnerPosterImg && finalPoster) {
-      winnerPosterImg.src = finalPoster;
-    }
-    if (stageBackdrop && finalBackdrop) {
-      stageBackdrop.style.backgroundImage = `url('${finalBackdrop}')`;
-    }
-
-    const rawSynopsis = (details.synopsis || '').trim();
-    if (rawSynopsis) {
-      const arStory = await translateStoryToArabic(rawSynopsis);
+    const storyText = (enriched.storyEn || '').trim();
+    if (storyText) {
+      const arStory = await translateStoryToArabic(storyText);
       if (token === activeWinnerToken && winnerStory) {
         winnerStory.textContent = arStory;
       }
     } else if (winnerStory) {
-      winnerStory.textContent = details.note || `عمل ${finalType} مميز من تصنيف ${details.genre || 'السينما العالمية'} (${finalYear}) متوفر الآن للمشاهدة بجودة 1080p FHD وترجمة عربية كاملة على تطبيق سينما فوكس.`;
+      winnerStory.textContent = `فيلم أمريكي مميز من تصنيف ${genresAr} صدر عام ${movie.year || '2024'} — اختيار مثالي لسهرة الليلة على سينما فوكس.`;
     }
 
-    // Keep expanding infinite pool with similar titles + fresh keywords in background
-    harvestSimilar(details.subjectId);
-    harvestRandomKeywords(2);
+    // Quietly fetch fresh random pages of US movies so choices never run out
+    fetchYtsAmericanBatch(2, true);
   }
 
   function spinTheWheel(refreshSlices = true) {
@@ -641,7 +638,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (spinWheelBtn) spinWheelBtn.disabled = true;
     if (wheelCenterSpinBtn) wheelCenterSpinBtn.disabled = true;
-    if (winnerStatusPill) winnerStatusPill.textContent = 'العجلة تدور الآن...';
+    if (winnerStatusPill) winnerStatusPill.textContent = 'العجلة تدور...';
 
     const startAngle = currentAngle;
     const extraSpins = (6 + Math.random() * 4) * Math.PI * 2;
@@ -681,7 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const winner = wheelSegments[winIdx];
         audio.playWinFanfare();
         launchConfetti();
-        showWinnerDetails(winner);
+        showWinnerMovie(winner);
         scheduleNextAutoSpin();
       }
     }
@@ -702,13 +699,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Pause auto-spin countdown gently while user hovers over story card to read comfortably
   if (winnerCard) {
     winnerCard.addEventListener('mouseenter', () => { autoSpinPausedByHover = true; });
     winnerCard.addEventListener('mouseleave', () => { autoSpinPausedByHover = false; });
   }
 
-  // Hide Windows button on mobile
   function applyMobileRules() {
     const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
       || (window.innerWidth <= 768 && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
@@ -720,59 +715,41 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', applyMobileRules);
 
   // =========================================================================
-  // 5. BOOTSTRAP: SEED INSTANTLY, HARVEST THOUSANDS LIVE, & AUTO-SPIN!
+  // 5. STARTUP: LOAD MASSIVE AMERICAN MOVIES POOL & AUTO-SPIN IMMEDIATELY
   // =========================================================================
-  async function initInfiniteWheel() {
-    // 1. Seed fast from local titles_data.json + live /api/home in parallel
-    await Promise.race([
-      Promise.all([
-        harvestHomeFeed(),
-        harvestRandomKeywords(4)
-      ]),
-      fetch('titles_data.json')
-        .then(r => (r.ok ? r.json() : []))
-        .then(list => {
-          if (Array.isArray(list)) {
-            list.forEach(it => addItemToPool({
-              title: it.titleEn || it.titleAr,
-              poster: it.cover,
-              rating: it.rating,
-              releaseYear: it.year,
-              genre: it.type,
-              isSeries: it.cat === 'series'
-            }));
-          }
-        })
-        .catch(() => {})
-    ]);
+  async function initAmericanMoviesWheel() {
+    HOLLYWOOD_SEED.forEach(addMovieToPool);
 
-    // Also load local 800 list as extra backup pool in background
-    fetch('recommendations_800.json')
-      .then(r => (r.ok ? r.json() : []))
-      .then(list => {
+    // Pull multiple random batches across the entire 79,000+ movie database right away
+    await fetchYtsAmericanBatch(4);
+
+    // If YTS is temporarily slow, also pull US movies from titles_data.json (movies only)
+    if (poolArray.length < SLICE_COUNT) {
+      try {
+        const res = await fetch('titles_data.json');
+        const list = await res.json();
         if (Array.isArray(list)) {
-          list.forEach(it => addItemToPool({
-            title: it.title,
-            catAr: it.catAr,
-            rating: it.rating,
-            releaseYear: String(it.year),
-            genre: it.genre,
-            note: it.note,
-            isSeries: it.cat === 'series'
-          }));
-          updatePoolCounter();
+          list.filter(x => x.cat === 'movies').forEach(m => {
+            addMovieToPool({
+              title: m.titleEn || m.titleAr,
+              year: String(m.year || '2023'),
+              rating: String(m.rating || '8.2'),
+              genres: ['Drama', 'Thriller'],
+              poster: m.cover,
+              storyEn: ''
+            });
+          });
         }
-      })
-      .catch(() => {});
+      } catch (_) {}
+    }
 
-    // Start spinning automatically right away!
     pickFreshWheelSegments();
-    setTimeout(() => spinTheWheel(false), 350);
+    setTimeout(() => spinTheWheel(false), 300);
 
-    // Keep harvesting more batches in background so pool grows into thousands
-    setTimeout(() => harvestRandomKeywords(5), 2500);
-    setTimeout(() => harvestRandomKeywords(5), 7000);
+    // Keep loading more random pages quietly in background across the massive catalog
+    setTimeout(() => fetchYtsAmericanBatch(4, true), 3000);
+    setTimeout(() => fetchYtsAmericanBatch(4, true), 8000);
   }
 
-  initInfiniteWheel();
+  initAmericanMoviesWheel();
 });

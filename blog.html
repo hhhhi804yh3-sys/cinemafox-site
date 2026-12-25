@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ماذا نشاهد اليوم؟ | سينما فوكس</title>
-  <meta name="description" content="عجلة سينما فوكس التلقائية «ماذا نشاهد اليوم؟» — آلاف الأفلام والمسلسلات والأنمي والكرتون مع الصور والتقييم والقصة الكاملة وموسيقى مسلية.">
+  <meta name="description" content="عجلة سينما فوكس — ماذا نشاهد اليوم؟ اكتشف فيلمك الأمريكي القادم مع اسمه وصورته وتقييمه وقصته.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -39,18 +39,14 @@
   </header>
 
   <!-- ===================================================
-       FULLSCREEN STAGE: ماذا نشاهد اليوم؟ (INFINITE WHEEL)
+       FULLSCREEN STAGE: ماذا نشاهد اليوم؟ (US MOVIES ONLY)
        =================================================== -->
   <main class="infinite-wheel-stage" id="wheel-section">
-    <!-- Dynamic blurred backdrop of the winning movie -->
     <div class="stage-dynamic-backdrop" id="stageBackdrop"></div>
 
     <div class="container wheel-wide-container">
       <div class="wheel-clean-header">
         <h1 class="wheel-main-title">ماذا نشاهد اليوم؟</h1>
-        <p class="wheel-infinite-counter" id="poolCounterText">
-          آلاف الأفلام والمسلسلات والأنمي لا حصر لها — العجلة تدور تلقائياً لاختيار سهرتك
-        </p>
       </div>
 
       <div class="wheel-expanded-grid">
@@ -79,28 +75,28 @@
           </div>
         </div>
 
-        <!-- Rich Winner Movie Showcase (Poster + Name + Rating + Year + Story) -->
+        <!-- Winner US Movie Showcase -->
         <div class="wheel-showcase-col">
           <div class="showcase-movie-card" id="wheelWinnerCard">
             <div class="showcase-card-layout">
               <div class="showcase-poster-wrap">
-                <img id="winnerPosterImg" src="assets/images/logo.png" alt="بوستر العمل" referrerpolicy="no-referrer">
-                <span class="showcase-rating-badge" id="winnerRatingPill">★ 8.8</span>
+                <img id="winnerPosterImg" src="assets/images/poster_interstellar_hd.jpg" alt="بوستر الفيلم" referrerpolicy="no-referrer">
+                <span class="showcase-rating-badge" id="winnerRatingPill">★ 8.7</span>
               </div>
 
               <div class="showcase-info-wrap">
                 <div class="showcase-meta-pills">
-                  <span class="winner-status-pill" id="winnerStatusPill">جاري تدوير العجلة...</span>
-                  <span class="showcase-year-pill" id="winnerYearPill">2026</span>
+                  <span class="winner-status-pill" id="winnerStatusPill">فيلم أمريكي</span>
+                  <span class="showcase-year-pill" id="winnerYearPill">2024</span>
                 </div>
 
-                <h2 class="showcase-movie-title" id="winnerTitle">جاري اختيار فيلم السهرة...</h2>
-                <div class="showcase-movie-genre" id="winnerMeta">يتم السحب الآن من آلاف الأعمال على سيرفر سينما فوكس</div>
+                <h2 class="showcase-movie-title" id="winnerTitle">ماذا نشاهد الليلة؟</h2>
+                <div class="showcase-movie-genre" id="winnerMeta">سينما هوليوود</div>
 
                 <div class="showcase-story-box">
-                  <div class="story-label">قصة العمل</div>
+                  <div class="story-label">قصة الفيلم</div>
                   <p class="showcase-story-text" id="winnerStory">
-                    العجلة تدور الآن لاختيار عمل مميز مع اسمه وصورته وتقييمه وقصته الكاملة...
+                    العجلة تدور الآن لتختار لك فيلمك القادم...
                   </p>
                 </div>
 
