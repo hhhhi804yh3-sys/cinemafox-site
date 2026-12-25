@@ -657,7 +657,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!movie) return;
     shownHistory.add(normalizeKey(movie.title));
 
-    const poster = movie.poster || 'assets/images/poster_interstellar_hd.jpg';
+    const poster = movie.poster || 'assets/images/mystery_fox_poster.jpg';
     const backdrop = movie.backdrop || poster;
     const year = movie.releaseYear || movie.year || '2024';
     const ratingVal = Number(movie.rating);
@@ -672,7 +672,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (winnerPosterImg) {
       winnerPosterImg.onerror = () => {
         winnerPosterImg.onerror = null;
-        winnerPosterImg.src = 'assets/images/poster_interstellar_hd.jpg';
+        winnerPosterImg.src = 'assets/images/mystery_fox_poster.jpg';
       };
       winnerPosterImg.src = poster;
       winnerPosterImg.alt = movie.title;
@@ -825,7 +825,7 @@ document.addEventListener('DOMContentLoaded', () => {
     releaseYear: '2024',
     rating: 8.5,
     genre: 'Action,Drama',
-    poster: 'assets/images/poster_interstellar_hd.jpg',
+    poster: 'assets/images/mystery_fox_poster.jpg',
     isSeries: false
   }));
   drawWheel(currentAngle);
