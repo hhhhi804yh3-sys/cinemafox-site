@@ -39,10 +39,10 @@
         <!-- Center: Navigation Links -->
         <nav class="nav-links">
           <a href="#update-notice" class="nav-link nav-link-hot">التحديث v1.3.1</a>
-          <a href="#discovery" class="nav-link">الأعمال والمكتبة</a>
-          <a href="#new-features" class="nav-link">مزايا جديدة</a>
-          <a href="#install" class="nav-link">طريقة التثبيت</a>
-          <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
+          <a href="#discovery" class="nav-link">المكتبة</a>
+          <a href="#blog" class="nav-link">المدونة</a>
+          <a href="#recommendations-800" class="nav-link">800 ترشيح</a>
+          <a href="#faq" class="nav-link">الأسئلة</a>
         </nav>
 
         <!-- Left: Red CTA Button -->
@@ -518,6 +518,91 @@
 
     </div>
   </section>
+
+  <!-- ===================================================
+       SECTION 5.5: CINEMA FOX BLOG & 800 RECOMMENDATIONS
+       =================================================== -->
+  <section class="blog-section" id="blog">
+    <div class="container">
+      <div class="section-tag-red">مدونة سينما فوكس</div>
+      <div class="blog-header-row">
+        <div>
+          <h2 class="section-title">مقالات سينمائية وترشيحات معمّقة.</h2>
+          <p class="section-subtitle">تحليلات طويلة لأعظم الأفلام والمسلسلات والأنمي — اقرأ القصة كاملة قبل أن تبدأ المشاهدة.</p>
+        </div>
+        <div class="blog-filter-tabs">
+          <button class="blog-tab active" data-blog-cat="all">كل المقالات</button>
+          <button class="blog-tab" data-blog-cat="series">مسلسلات</button>
+          <button class="blog-tab" data-blog-cat="movies">أفلام</button>
+          <button class="blog-tab" data-blog-cat="anime">أنمي</button>
+        </div>
+      </div>
+
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+  </section>
+
+  <!-- 800 Recommendations Encyclopedia -->
+  <section class="recs-section" id="recommendations-800">
+    <div class="container">
+      <div class="recs-header-box">
+        <div>
+          <div class="section-tag-red">دليل المشاهدة الشامل</div>
+          <h2 class="section-title">موسوعة 800 ترشيح للمشاهدة</h2>
+          <p class="section-subtitle">200 فيلم • 200 مسلسل • 200 أنمي • 200 كرتون — مختارة بعناية لتجد عملك القادم خلال ثوانٍ.</p>
+        </div>
+        <button type="button" id="randomPickBtn" class="btn-primary-red btn-random-pick">
+          <span>رشّح لي عملاً عشوائياً</span>
+        </button>
+      </div>
+
+      <div id="randomPickBanner" class="random-pick-banner" style="display:none;"></div>
+
+      <div class="recs-toolbar">
+        <input type="search" id="recsSearchInput" class="recs-search-input" placeholder="ابحث ضمن 800 فيلم ومسلسل وأنمي وكرتون..." aria-label="بحث في 800 ترشيح">
+        <div class="recs-filter-pills">
+          <button class="recs-pill active" data-recs-cat="all">الكل (800)</button>
+          <button class="recs-pill" data-recs-cat="movies">أفلام (200)</button>
+          <button class="recs-pill" data-recs-cat="series">مسلسلات (200)</button>
+          <button class="recs-pill" data-recs-cat="anime">أنمي (200)</button>
+          <button class="recs-pill" data-recs-cat="cartoon">كرتون (200)</button>
+        </div>
+      </div>
+
+      <div class="recs-status-bar" id="recsStatusBar">جاري تحميل 800 ترشيح...</div>
+      <div class="recs-grid" id="recsGrid"></div>
+
+      <div class="recs-load-more-wrap">
+        <button type="button" id="recsLoadMoreBtn" class="btn-outline-dark btn-load-more">عرض 24 ترشيحاً إضافياً</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Full Article Reader Modal -->
+  <div class="blog-modal-overlay" id="blogModal" aria-hidden="true">
+    <div class="blog-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+      <button type="button" class="blog-modal-close" id="blogModalClose" aria-label="إغلاق المقال">✕</button>
+      <div class="blog-modal-hero">
+        <img id="blogModalCover" src="" alt="" class="blog-modal-img">
+        <div class="blog-modal-hero-overlay"></div>
+        <div class="blog-modal-meta-top">
+          <span class="blog-cat-pill" id="blogModalCat"></span>
+          <span class="blog-meta-pill" id="blogModalReadTime"></span>
+          <span class="blog-meta-pill" id="blogModalRating"></span>
+        </div>
+      </div>
+      <div class="blog-modal-body">
+        <h2 id="blogModalTitle" class="blog-modal-title"></h2>
+        <p id="blogModalExcerpt" class="blog-modal-excerpt"></p>
+        <div id="blogModalContent" class="blog-modal-sections"></div>
+        <div class="blog-modal-picks" id="blogModalPicks"></div>
+        <div class="blog-modal-cta">
+          <a href="CinemaFox.apk" class="btn-primary-red btn-notice" download>شاهد هذا العمل على Android</a>
+          <a href="CinemaFox_Windows_Setup.exe" class="btn-outline-dark btn-notice btn-pc" download>شاهد على Windows</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ===================================================
        SECTION 6: DOWNLOAD APP (تحميل التطبيق - 785px)
