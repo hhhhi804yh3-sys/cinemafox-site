@@ -330,6 +330,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const wheelCatBtns = document.querySelectorAll('.wheel-cat-btn');
 
   const winnerCard = document.getElementById('wheelWinnerCard');
+  const winnerPosterBox = document.getElementById('winnerPosterBox');
+  const winnerPosterImg = document.getElementById('winnerPosterImg');
   const winnerStatusPill = document.getElementById('winnerStatusPill');
   const winnerRatingPill = document.getElementById('winnerRatingPill');
   const winnerTitle = document.getElementById('winnerTitle');
@@ -337,6 +339,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const winnerNote = document.getElementById('winnerNote');
   const historyChips = document.getElementById('historyChips');
   const historyCount = document.getElementById('historyCount');
+  const API_BASE = 'https://cinemafox-api.vercel.app';
+  const posterCache = new Map();
+
+  async function fetchLivePosterForWinner(title) {
+    if (!title || !winnerPosterBox || !winnerPosterImg) return;
+    if (posterCache.has(title)) {
+      const cached = posterCache.get(title);
+      if (cached) {
+        winnerPosterImg.src = cached;
+        winnerPosterImg.alt = title;
+        winnerPosterBox.style.display = 'block';
+      }
+      return;
+    }
+    try {
+      const res = await fetch(`${API_BASE}/api/search?q=${encodeURIComponent(title)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const first = (data.results || []).find(r => r && r.poster);
+      if (first && first.poster) {
+        posterCache.set(title, first.poster);
+        if (winnerTitle && winnerTitle.textContent === title) {
+          winnerPosterImg.src = first.poster;
+          winnerPosterImg.alt = title;
+          winnerPosterBox.style.display = 'block';
+        }
+      }
+    } catch (_) {}
+  }
 
   let allRecs = [];
   let wheelCategory = 'all';
@@ -503,6 +534,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (winnerTitle) winnerTitle.textContent = item.title;
     if (winnerMeta) winnerMeta.textContent = `${item.catAr} • ${item.genre} • ${item.year} • #${item.id}`;
     if (winnerNote) winnerNote.textContent = item.note;
+    if (winnerPosterBox) winnerPosterBox.style.display = 'none';
+    fetchLivePosterForWinner(item.title);
     if (winnerCard) {
       winnerCard.classList.remove('winner-flash');
       void winnerCard.offsetWidth;

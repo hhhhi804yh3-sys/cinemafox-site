@@ -192,7 +192,8 @@
 
         <div class="discovery-controls">
           <div class="discovery-search-wrap">
-            <input type="search" id="catalogSearch" class="discovery-search-input" placeholder="ابحث عن فيلم، مسلسل أو أنمي..." aria-label="البحث في المكتبة">
+            <input type="search" id="catalogSearch" class="discovery-search-input" placeholder="ابحث مباشرة في سيرفر سينما فوكس (أي فيلم أو مسلسل)..." aria-label="البحث المباشر في سيرفر سينما فوكس">
+            <span class="live-api-dot" title="متصل مباشرة بسيرفر سينما فوكس"></span>
           </div>
           <!-- Filter tabs -->
           <div class="discovery-tabs">
@@ -205,7 +206,9 @@
         </div>
       </div>
 
-      <!-- Dynamic Catalog Grid (populated from titles_data.json + fallback) -->
+      <div id="liveSearchStatus" class="live-search-status" style="display:none;"></div>
+
+      <!-- Dynamic Catalog Grid (populated from live Cinema Fox API & titles_data.json) -->
       <div class="posters-grid" id="catalogGrid">
         <!-- 1. Dexter -->
         <div class="poster-card">

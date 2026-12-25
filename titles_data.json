@@ -405,7 +405,7 @@
     "titleAr": "الإشارة (Signal)",
     "type": "مسلسل",
     "cat": "series",
-    "cover": "assets/images/poster_breaking_bad_hd.jpg",
+    "cover": "https://pbcdnw.aoneroom.com/image/2026/11/26/3c8b2573cd052d1c2b60c06228712680.jpg",
     "rating": "8.5",
     "year": "2016"
   },
@@ -415,7 +415,7 @@
     "titleAr": "ذا لاست أوف أس",
     "type": "مسلسل",
     "cat": "series",
-    "cover": "assets/images/poster_got_hd.jpg",
+    "cover": "https://pbcdnw.aoneroom.com/image/2025/12/04/aa3a9fa29d1fa763414bdec17fa6c9ce.jpg",
     "rating": "8.8",
     "year": "2023"
   },
@@ -425,7 +425,7 @@
     "titleAr": "أركين",
     "type": "كرتون",
     "cat": "cartoon",
-    "cover": "assets/images/poster_aot_hd.jpg",
+    "cover": "https://pbcdnw.aoneroom.com/image/2025/12/04/23e49b207e42d95646cb9dbf4cd250b6.jpg",
     "rating": "9.0",
     "year": "2024"
   },
@@ -435,7 +435,7 @@
     "titleAr": "سبايدرمان: عبر عالم العنكبوت",
     "type": "كرتون",
     "cat": "cartoon",
-    "cover": "assets/images/poster_interstellar_hd.jpg",
+    "cover": "https://pbcdnw.aoneroom.com/image/2026/01/26/8e507736f832f51f4b872a587953e644.jpg",
     "rating": "8.6",
     "year": "2023"
   },
@@ -445,7 +445,7 @@
     "titleAr": "قلباً وقالباً 2",
     "type": "كرتون",
     "cat": "cartoon",
-    "cover": "assets/images/poster_oppenheimer_hd.jpg",
+    "cover": "https://pbcdnw.aoneroom.com/image/2026/01/26/82ddfdaec0b7d128e2315a3d44830586.jpg",
     "rating": "7.7",
     "year": "2024"
   },
@@ -455,8 +455,38 @@
     "titleAr": "ريك ومورتي",
     "type": "كرتون",
     "cat": "cartoon",
-    "cover": "assets/images/poster_dexter_hd.jpg",
+    "cover": "https://pbcdnw.aoneroom.com/image/2026/12/21/c0ba08ba31e63878a4466cdba3be1eba.jpg",
     "rating": "9.1",
-    "year": "2023"
+    "year": "2013"
+  },
+  {
+    "id": 47,
+    "titleEn": "Gravity Falls",
+    "titleAr": "غرافيتي فولز",
+    "type": "كرتون",
+    "cat": "cartoon",
+    "cover": "https://pbcdnw.aoneroom.com/image/2025/12/04/00847d77ac37989128644865c503fca9.jpg",
+    "rating": "8.9",
+    "year": "2014"
+  },
+  {
+    "id": 48,
+    "titleEn": "Toy Story",
+    "titleAr": "حكاية لعبة",
+    "type": "كرتون",
+    "cat": "cartoon",
+    "cover": "https://pbcdnw.aoneroom.com/image/2026/01/27/7dac203f815b95a34875d955ab527a07.jpg",
+    "rating": "8.3",
+    "year": "1995"
+  },
+  {
+    "id": 49,
+    "titleEn": "SpongeBob SquarePants",
+    "titleAr": "سبونج بوب",
+    "type": "كرتون",
+    "cat": "cartoon",
+    "cover": "https://pbcdnw.aoneroom.com/image/2026/01/27/1016a7f1cc190d4e92ba6ddf4de3c0c2.jpg",
+    "rating": "8.2",
+    "year": "1999"
   }
 ]
