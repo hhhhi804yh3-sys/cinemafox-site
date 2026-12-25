@@ -398,5 +398,65 @@
     "cover": "https://pbcdnw.aoneroom.com/image/2025/12/04/1c37539b52a7873d9fb8f0e6be65abdc.jpg",
     "rating": "9.3",
     "year": "2003"
+  },
+  {
+    "id": 41,
+    "titleEn": "Signal",
+    "titleAr": "الإشارة (Signal)",
+    "type": "مسلسل",
+    "cat": "series",
+    "cover": "assets/images/poster_breaking_bad_hd.jpg",
+    "rating": "8.5",
+    "year": "2016"
+  },
+  {
+    "id": 42,
+    "titleEn": "The Last of Us",
+    "titleAr": "ذا لاست أوف أس",
+    "type": "مسلسل",
+    "cat": "series",
+    "cover": "assets/images/poster_got_hd.jpg",
+    "rating": "8.8",
+    "year": "2023"
+  },
+  {
+    "id": 43,
+    "titleEn": "Arcane",
+    "titleAr": "أركين",
+    "type": "كرتون",
+    "cat": "cartoon",
+    "cover": "assets/images/poster_aot_hd.jpg",
+    "rating": "9.0",
+    "year": "2024"
+  },
+  {
+    "id": 44,
+    "titleEn": "Spider-Man: Across the Spider-Verse",
+    "titleAr": "سبايدرمان: عبر عالم العنكبوت",
+    "type": "كرتون",
+    "cat": "cartoon",
+    "cover": "assets/images/poster_interstellar_hd.jpg",
+    "rating": "8.6",
+    "year": "2023"
+  },
+  {
+    "id": 45,
+    "titleEn": "Inside Out 2",
+    "titleAr": "قلباً وقالباً 2",
+    "type": "كرتون",
+    "cat": "cartoon",
+    "cover": "assets/images/poster_oppenheimer_hd.jpg",
+    "rating": "7.7",
+    "year": "2024"
+  },
+  {
+    "id": 46,
+    "titleEn": "Rick and Morty",
+    "titleAr": "ريك ومورتي",
+    "type": "كرتون",
+    "cat": "cartoon",
+    "cover": "assets/images/poster_dexter_hd.jpg",
+    "rating": "9.1",
+    "year": "2023"
   }
 ]

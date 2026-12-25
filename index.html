@@ -10,6 +10,15 @@
 </head>
 <body>
 
+  <!-- Urgent Update Top Banner -->
+  <a href="#update-notice" class="top-update-banner">
+    <span class="banner-pulse-dot"></span>
+    <span class="banner-text">
+      <strong>تحديث عاجل v1.3.1:</strong> تم إصلاح مشكلة فيديو <em>"This version will be discontinued soon"</em> — اضغط هنا لمعرفة التفاصيل وتحميل النسخة المحدّثة
+    </span>
+    <span class="banner-arrow">←</span>
+  </a>
+
   <!-- ===================================================
        SECTION 1: NAVBAR & HERO (بداية التجربة - 900px)
        =================================================== -->
@@ -29,9 +38,10 @@
 
         <!-- Center: Navigation Links -->
         <nav class="nav-links">
-          <a href="#discovery" class="nav-link">اكتشف التجربة</a>
+          <a href="#update-notice" class="nav-link nav-link-hot">التحديث v1.3.1</a>
+          <a href="#discovery" class="nav-link">الأعمال والمكتبة</a>
+          <a href="#new-features" class="nav-link">مزايا جديدة</a>
           <a href="#install" class="nav-link">طريقة التثبيت</a>
-          <a href="#features" class="nav-link">المميزات</a>
           <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
         </nav>
 
@@ -53,7 +63,7 @@
         <!-- Version pill -->
         <div class="hero-pill-badge">
           <span class="hero-pill-line"></span>
-          <span class="hero-pill-text">Android &amp; Windows • v1.3.0</span>
+          <span class="hero-pill-text">Android &amp; Windows • v1.3.1 (إصلاح البث)</span>
         </div>
 
         <!-- Main Title -->
@@ -95,7 +105,7 @@
 
         <!-- Meta info -->
         <div class="hero-meta-info">
-          APK خفيف مباشر • 48 MB • Android 7.0+ • Windows 10/11 • v1.3.0
+          APK خفيف مباشر • 47.8 MB • Android 7.0+ • Windows 10/11 • v1.3.1
         </div>
       </div>
     </div>
@@ -117,37 +127,95 @@
   </section>
 
   <!-- ===================================================
+       SECTION 1.5: URGENT UPDATE NOTICE & SCREENSHOT (v1.3.1)
+       =================================================== -->
+  <section class="update-notice-section" id="update-notice">
+    <div class="container">
+      <div class="update-notice-card">
+        <!-- Right Column: Explanation & Fix Details -->
+        <div class="update-notice-info">
+          <div class="notice-badge-row">
+            <span class="notice-badge-red">ملاحظة تحديث مهمة • v1.3.1</span>
+            <span class="notice-badge-green">تم الإصلاح بالكامل</span>
+          </div>
+
+          <h2 class="notice-title">حل مشكلة فيديو التنبيه ذي الـ 22 ثانية عند التشغيل</h2>
+          <p class="notice-desc">
+            إذا واجهت رسالة الفيديو الظاهرة في الصورة (<strong>"SERVICE UPDATE • OLD VERSION • This version will be discontinued soon"</strong>) بدلاً من تشغيل الفيلم أو الحلقة، فهذا بسبب تحديث حماية الخادم المصدر للنسخ القديمة.
+          </p>
+
+          <ul class="notice-fix-list">
+            <li>تحديث محرك جلب الروابط وتمرير الترويسات الحديثة للخادم تلقائياً.</li>
+            <li>فلترة تلقائية تمنع ظهور فيديو التنبيه نهائياً في البث والتحميل.</li>
+            <li>تحسين استقرار البث في الوضع الخفيف للشبكات الضعيفة وWatch Party.</li>
+          </ul>
+
+          <div class="notice-actions">
+            <a href="CinemaFox.apk" class="btn-primary-red btn-notice" download>
+              <span>تحديث للأندرويد (v1.3.1)</span>
+            </a>
+            <a href="CinemaFox_Windows_Setup.exe" class="btn-outline-dark btn-notice btn-pc" download>
+              <span>تحديث للكمبيوتر (Windows)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Left Column: User Screenshot Evidence -->
+        <div class="update-notice-visual">
+          <div class="screenshot-frame">
+            <div class="screenshot-topbar">
+              <span class="shot-tag-error">المشكلة السابقة (تم حلها)</span>
+              <span class="shot-tag-res">00:22 • Legacy Notice</span>
+            </div>
+            <img src="assets/images/legacy_notice_fix.jpg" alt="لقطة شاشة لمشكلة This version will be discontinued soon التي تم إصلاحها في v1.3.1" class="screenshot-img" loading="lazy">
+            <div class="screenshot-caption">
+              لقطة توضح المشكلة التي كانت تظهر في الإصدارات السابقة — قم بتثبيت <strong>v1.3.1</strong> لتختفي تماماً.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
        SECTION 2: CONTENT DISCOVERY (اكتشاف المحتوى - 722px)
        =================================================== -->
   <section class="discovery-section" id="discovery">
     <div class="container">
-      <div class="section-tag-red">قصة لكل مزاج</div>
+      <div class="section-tag-red">مكتبة متجددة يومياً</div>
       
       <div class="discovery-header">
         <div class="discovery-title-wrap">
           <h2 class="section-title">عالم أكبر من قائمة مشاهدتك.</h2>
-          <p class="section-subtitle">من عوالم الخيال إلى حكايات الواقع. استكشف الأفلام والمسلسلات والأنمي من مكان واحد.</p>
+          <p class="section-subtitle">من عوالم الخيال إلى حكايات الواقع. استكشف الأفلام والمسلسلات والأنمي والكرتون من مكان واحد.</p>
         </div>
 
-        <!-- Filter tabs -->
-        <div class="discovery-tabs">
-          <button class="tab-link active" data-tab="movies">أفلام</button>
-          <button class="tab-link" data-tab="series">مسلسلات</button>
-          <button class="tab-link" data-tab="anime">أنمي</button>
-          <button class="tab-link" data-tab="cartoon">كرتون</button>
+        <div class="discovery-controls">
+          <div class="discovery-search-wrap">
+            <input type="search" id="catalogSearch" class="discovery-search-input" placeholder="ابحث عن فيلم، مسلسل أو أنمي..." aria-label="البحث في المكتبة">
+          </div>
+          <!-- Filter tabs -->
+          <div class="discovery-tabs">
+            <button class="tab-link active" data-tab="all">الكل</button>
+            <button class="tab-link" data-tab="movies">أفلام</button>
+            <button class="tab-link" data-tab="series">مسلسلات</button>
+            <button class="tab-link" data-tab="anime">أنمي</button>
+            <button class="tab-link" data-tab="cartoon">كرتون</button>
+          </div>
         </div>
       </div>
 
-      <!-- 6 Posters Row -->
-      <div class="posters-grid">
+      <!-- Dynamic Catalog Grid (populated from titles_data.json + fallback) -->
+      <div class="posters-grid" id="catalogGrid">
         <!-- 1. Dexter -->
         <div class="poster-card">
           <div class="poster-image-wrap">
             <img src="assets/images/poster_dexter_hd.jpg" alt="Dexter" class="poster-img" loading="lazy">
+            <span class="poster-rating-badge">★ 8.4</span>
           </div>
           <div class="poster-details">
             <h3 class="poster-title">Dexter</h3>
-            <span class="poster-meta">مسلسل • 2006</span>
+            <span class="poster-meta">مسلسل • 2013</span>
           </div>
         </div>
 
@@ -155,10 +223,11 @@
         <div class="poster-card">
           <div class="poster-image-wrap">
             <img src="assets/images/poster_breaking_bad_hd.jpg" alt="Breaking Bad" class="poster-img" loading="lazy">
+            <span class="poster-rating-badge">★ 8.5</span>
           </div>
           <div class="poster-details">
             <h3 class="poster-title">Breaking Bad</h3>
-            <span class="poster-meta">مسلسل • 2008</span>
+            <span class="poster-meta">مسلسل • 2012</span>
           </div>
         </div>
 
@@ -166,10 +235,11 @@
         <div class="poster-card">
           <div class="poster-image-wrap">
             <img src="assets/images/poster_got_hd.jpg" alt="Game of Thrones" class="poster-img" loading="lazy">
+            <span class="poster-rating-badge">★ 8.6</span>
           </div>
           <div class="poster-details">
             <h3 class="poster-title">Game of Thrones</h3>
-            <span class="poster-meta">مسلسل • 2011</span>
+            <span class="poster-meta">مسلسل • 2019</span>
           </div>
         </div>
 
@@ -177,6 +247,7 @@
         <div class="poster-card">
           <div class="poster-image-wrap">
             <img src="assets/images/poster_oppenheimer_hd.jpg" alt="Oppenheimer" class="poster-img" loading="lazy">
+            <span class="poster-rating-badge">★ 8.9</span>
           </div>
           <div class="poster-details">
             <h3 class="poster-title">Oppenheimer</h3>
@@ -188,6 +259,7 @@
         <div class="poster-card">
           <div class="poster-image-wrap">
             <img src="assets/images/poster_interstellar_hd.jpg" alt="Interstellar" class="poster-img" loading="lazy">
+            <span class="poster-rating-badge">★ 8.7</span>
           </div>
           <div class="poster-details">
             <h3 class="poster-title">Interstellar</h3>
@@ -199,12 +271,18 @@
         <div class="poster-card">
           <div class="poster-image-wrap">
             <img src="assets/images/poster_aot_hd.jpg" alt="Attack on Titan" class="poster-img" loading="lazy">
+            <span class="poster-rating-badge">★ 9.0</span>
           </div>
           <div class="poster-details">
             <h3 class="poster-title">Attack on Titan</h3>
             <span class="poster-meta">أنمي • 2013</span>
           </div>
         </div>
+      </div>
+
+      <div class="catalog-footer-note">
+        <span>يعرض عينة من المكتبة — آلاف الأفلام والمسلسلات والأنمي متوفرة مباشرة داخل التطبيق.</span>
+        <a href="#download" class="catalog-cta-link">حمّل التطبيق الآن ←</a>
       </div>
     </div>
   </section>
@@ -337,6 +415,40 @@
   </section>
 
   <!-- ===================================================
+       SECTION 4.5: NEW CAPABILITIES GRID (مزايا الجيل الجديد)
+       =================================================== -->
+  <section class="new-features-section" id="new-features">
+    <div class="container">
+      <div class="section-tag-red">مزايا جيل 1.3</div>
+      <h2 class="section-title">قوة منصة متكاملة بين يديك.</h2>
+      <p class="section-subtitle">أدوات ذكية صُممت خصيصاً لسرعة المشاهدة في العراق والشرق الأوسط.</p>
+
+      <div class="new-features-grid">
+        <div class="nf-card">
+          <div class="nf-icon">🎬</div>
+          <h3 class="nf-title">حفلة المشاهدة (Watch Party)</h3>
+          <p class="nf-desc">أنشئ غرفة بكود خاص مثل <code dir="ltr">FOX-4829</code> وشاهد مع أصدقائك بنفس اللحظة مع مايك صوتي ودردشة فورية.</p>
+        </div>
+        <div class="nf-card">
+          <div class="nf-icon">⚡</div>
+          <h3 class="nf-title">الوضع الخفيف للنت الضعيف</h3>
+          <p class="nf-desc">تحسين تلقائي لاختيار الجودة الأنسب لسرعة اتصالك وتقليل استهلاك البيانات بدون تقطيع.</p>
+        </div>
+        <div class="nf-card">
+          <div class="nf-icon">💬</div>
+          <h3 class="nf-title">محرك ترجمة احترافي</h3>
+          <p class="nf-desc">جلب تلقائي للترجمة العربية والإنكليزية (SRT / VTT / ASS) مع تحكم كامل بالحجم واللون والتوقيت.</p>
+        </div>
+        <div class="nf-card">
+          <div class="nf-icon">💻</div>
+          <h3 class="nf-title">نسخة كمبيوتر أصلية</h3>
+          <p class="nf-desc">تطبيق Windows 10/11 سريع وخفيف بدون محاكي مع تسريع عتادي وبروكسي محلي للبث السلس.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
        SECTION 5: OFFLINE VIEWING (المشاهدة دون إنترنت - 610px)
        =================================================== -->
   <section class="offline-section" id="offline">
@@ -455,11 +567,11 @@
         <div class="specs-table">
           <div class="spec-row">
             <span class="spec-key">الإصدار الحالي</span>
-            <span class="spec-val">v1.3.0</span>
+            <span class="spec-val">v1.3.1</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">حجم التطبيق (Android)</span>
-            <span class="spec-val">48 MB (خفيف)</span>
+            <span class="spec-val">47.8 MB (خفيف)</span>
           </div>
           <div class="spec-row">
             <span class="spec-key">حجم التطبيق (Windows)</span>
