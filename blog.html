@@ -3,26 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ماذا نشاهد اليوم؟ | مدونة سينما فوكس وموسوعة 800 ترشيح</title>
-  <meta name="description" content="لفّ عجلة الحظ لاختيار ماذا تشاهد اليوم مع موسيقى ومؤثرات صوتية، واقرأ مقالات سينمائية طويلة وتصفح موسوعة 800 فيلم ومسلسل وأنمي وكرتون على سينما فوكس.">
+  <title>ماذا نشاهد اليوم؟ | سينما فوكس</title>
+  <meta name="description" content="عجلة سينما فوكس التلقائية «ماذا نشاهد اليوم؟» — آلاف الأفلام والمسلسلات والأنمي والكرتون مع الصور والتقييم والقصة الكاملة وموسيقى مسلية.">
   <link rel="icon" type="image/png" href="assets/images/logo.png">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="blog-page-body">
+<body class="wheel-only-body">
 
-  <!-- Confetti Canvas for Spin Celebration -->
+  <!-- Confetti Celebration Canvas -->
   <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Urgent Update Top Banner -->
-  <a href="index.html#update-notice" class="top-update-banner">
-    <span class="banner-pulse-dot"></span>
-    <span class="banner-text">
-      <strong>تحديث عاجل v1.3.1:</strong> تم إصلاح مشكلة التشغيل نهائياً — اضغط هنا لتحميل النسخة المحدّثة للأندرويد والكمبيوتر
-    </span>
-    <span class="banner-arrow">←</span>
-  </a>
-
-  <!-- Header -->
+  <!-- Minimal Clean Header -->
   <header class="site-header blog-site-header scrolled">
     <div class="container nav-inner">
       <a href="index.html" class="nav-brand">
@@ -35,20 +26,11 @@
 
       <nav class="nav-links">
         <a href="index.html" class="nav-link">الرئيسية</a>
-        <a href="#wheel-section" class="nav-link nav-link-hot">عجلة ماذا نشاهد اليوم؟</a>
-        <a href="#articles" class="nav-link">المقالات الطويلة</a>
-        <a href="#catalog-800" class="nav-link">موسوعة 800 ترشيح</a>
+        <a href="blog.html" class="nav-link nav-link-wheel">ماذا نشاهد اليوم؟ 🎡</a>
+        <a href="index.html#update-notice" class="nav-link nav-link-hot">التحديث v1.3.1</a>
       </nav>
 
-      <!-- Audio Controls & Download -->
-      <div class="nav-action blog-nav-controls">
-        <button type="button" id="bgMusicToggle" class="audio-pill-btn" title="تشغيل أو إيقاف الموسيقى السينمائية">
-          <span class="audio-dot" id="musicDot"></span>
-          <span id="bgMusicLabel">موسيقى: متوقفة</span>
-        </button>
-        <button type="button" id="sfxToggle" class="audio-pill-btn active" title="تفعيل أو كتم المؤثرات الصوتية">
-          <span id="sfxLabel">الصوت: مفعل</span>
-        </button>
+      <div class="nav-action">
         <a href="index.html#download" class="btn-primary-red btn-nav">
           <span>تحميل التطبيق</span>
         </a>
@@ -57,224 +39,87 @@
   </header>
 
   <!-- ===================================================
-       SECTION 1: SPINNING WHEEL — ماذا نشاهد اليوم؟
+       FULLSCREEN STAGE: ماذا نشاهد اليوم؟ (INFINITE WHEEL)
        =================================================== -->
-  <section class="wheel-hero-section" id="wheel-section">
-    <div class="container">
-      <div class="wheel-hero-head">
-        <div class="hero-pill-badge wheel-pill-center">
-          <span class="hero-pill-line"></span>
-          <span class="hero-pill-text">تجربة تفاعلية • موسيقى ومؤثرات صوتية • 800 عمل</span>
-        </div>
-        <h1 class="wheel-main-title">ماذا نشاهد اليوم؟</h1>
-        <p class="wheel-main-sub">
-          محتار شنو تتابع الليلة؟ اختر الفئة ولفّ عجلة سينما فوكس الدوارة لتختار لك فيلماً أو مسلسلاً أو أنمي أو كرتون من بين 800 ترشيح!
-        </p>
+  <main class="infinite-wheel-stage" id="wheel-section">
+    <!-- Dynamic blurred backdrop of the winning movie -->
+    <div class="stage-dynamic-backdrop" id="stageBackdrop"></div>
 
-        <!-- Category Selector for Wheel -->
-        <div class="wheel-cat-selector" id="wheelCatSelector">
-          <button type="button" class="wheel-cat-btn active" data-wheel-cat="all">الكل (800)</button>
-          <button type="button" class="wheel-cat-btn" data-wheel-cat="movies">أفلام (200)</button>
-          <button type="button" class="wheel-cat-btn" data-wheel-cat="series">مسلسلات (200)</button>
-          <button type="button" class="wheel-cat-btn" data-wheel-cat="anime">أنمي (200)</button>
-          <button type="button" class="wheel-cat-btn" data-wheel-cat="cartoon">كرتون (200)</button>
-        </div>
+    <div class="container wheel-wide-container">
+      <div class="wheel-clean-header">
+        <h1 class="wheel-main-title">ماذا نشاهد اليوم؟</h1>
+        <p class="wheel-infinite-counter" id="poolCounterText">
+          آلاف الأفلام والمسلسلات والأنمي لا حصر لها — العجلة تدور تلقائياً لاختيار سهرتك
+        </p>
       </div>
 
-      <!-- Wheel Stage: Wheel on Right + Result & Sound Console on Left -->
-      <div class="wheel-stage-grid">
-        <!-- Spinning Wheel Visual -->
+      <div class="wheel-expanded-grid">
+        <!-- Giant Auto-Spinning Wheel -->
         <div class="wheel-visual-col">
-          <div class="wheel-outer-ring">
-            <!-- Top Pointer Arrow -->
+          <div class="wheel-outer-ring wheel-ring-xl">
             <div class="wheel-pointer" id="wheelPointer" aria-hidden="true">
-              <svg viewBox="0 0 40 48" width="40" height="48">
-                <path d="M20 46 L4 12 Q20 0 36 12 Z" fill="#E52B34" stroke="#FFD166" stroke-width="2.5"/>
-                <circle cx="20" cy="14" r="5" fill="#FFD166"/>
+              <svg viewBox="0 0 44 54" width="44" height="54">
+                <path d="M22 52 L4 14 Q22 0 40 14 Z" fill="#E52B34" stroke="#FFD166" stroke-width="3"/>
+                <circle cx="22" cy="16" r="5.5" fill="#FFD166"/>
               </svg>
             </div>
 
-            <!-- Canvas Wheel -->
-            <canvas id="watchWheelCanvas" width="460" height="460" class="wheel-canvas"></canvas>
+            <canvas id="watchWheelCanvas" width="580" height="580" class="wheel-canvas"></canvas>
 
-            <!-- Center Spin Hub Button -->
-            <button type="button" id="wheelCenterSpinBtn" class="wheel-center-hub" aria-label="لف العجلة">
-              <span class="hub-top">لفّ</span>
-              <span class="hub-sub">الآن</span>
+            <button type="button" id="wheelCenterSpinBtn" class="wheel-center-hub wheel-hub-xl" aria-label="لف العجلة الآن">
+              <span class="hub-top">ماذا</span>
+              <span class="hub-sub">نشاهد؟</span>
             </button>
           </div>
 
           <div class="wheel-under-controls">
-            <button type="button" id="spinWheelBtn" class="btn-primary-red btn-spin-big">
-              <span>لفّ العجلة — ماذا نشاهد اليوم؟</span>
-            </button>
-            <button type="button" id="shuffleWheelBtn" class="btn-outline-dark btn-shuffle-wheel">
-              <span>تبديل عناوين العجلة</span>
+            <button type="button" id="spinWheelBtn" class="btn-primary-red btn-spin-xl">
+              <span>لفّ العجلة الآن 🎬</span>
             </button>
           </div>
         </div>
 
-        <!-- Winner Result & Audio Panel -->
-        <div class="wheel-result-col">
-          <div class="wheel-audio-card">
-            <div class="audio-card-row">
-              <div>
-                <h3 class="audio-card-title">أجواء السينما والموسيقى</h3>
-                <p class="audio-card-desc">شغّل الموسيقى السينمائية الهادئة واستمتع بصوت تكتكة العجلة ونغمة الفوز.</p>
+        <!-- Rich Winner Movie Showcase (Poster + Name + Rating + Year + Story) -->
+        <div class="wheel-showcase-col">
+          <div class="showcase-movie-card" id="wheelWinnerCard">
+            <div class="showcase-card-layout">
+              <div class="showcase-poster-wrap">
+                <img id="winnerPosterImg" src="assets/images/logo.png" alt="بوستر العمل" referrerpolicy="no-referrer">
+                <span class="showcase-rating-badge" id="winnerRatingPill">★ 8.8</span>
               </div>
-              <button type="button" id="musicCardBtn" class="btn-outline-dark btn-music-toggle">
-                <span>تشغيل الموسيقى ♫</span>
-              </button>
-            </div>
-            <div class="audio-visualizer" id="audioVisualizer" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </div>
 
-          <!-- Winner Card -->
-          <div class="wheel-winner-card" id="wheelWinnerCard">
-            <div class="winner-layout-inner">
-              <div class="winner-poster-box" id="winnerPosterBox" style="display:none;">
-                <img id="winnerPosterImg" src="" alt="" referrerpolicy="no-referrer">
-              </div>
-              <div class="winner-text-box">
-                <div class="winner-badge-row">
-                  <span class="winner-status-pill" id="winnerStatusPill">جاهز للدوران</span>
-                  <span class="winner-rating-pill" id="winnerRatingPill">★ 8.5+</span>
+              <div class="showcase-info-wrap">
+                <div class="showcase-meta-pills">
+                  <span class="winner-status-pill" id="winnerStatusPill">جاري تدوير العجلة...</span>
+                  <span class="showcase-year-pill" id="winnerYearPill">2026</span>
                 </div>
-                <h2 class="winner-title" id="winnerTitle">اضغط «لفّ العجلة» لاكتشاف سهرة الليلة!</h2>
-                <div class="winner-meta" id="winnerMeta">800 عمل مختار من الأفلام، المسلسلات، الأنمي، والكرتون</div>
-                <p class="winner-note" id="winnerNote">
-                  كل دورة تختار لك عملاً مختلفاً مع بوستره الحقيقي من سيرفر سينما فوكس ومؤثرات صوتية وتوصية سريعة.
-                </p>
+
+                <h2 class="showcase-movie-title" id="winnerTitle">جاري اختيار فيلم السهرة...</h2>
+                <div class="showcase-movie-genre" id="winnerMeta">يتم السحب الآن من آلاف الأعمال على سيرفر سينما فوكس</div>
+
+                <div class="showcase-story-box">
+                  <div class="story-label">قصة العمل</div>
+                  <p class="showcase-story-text" id="winnerStory">
+                    العجلة تدور الآن لاختيار عمل مميز مع اسمه وصورته وتقييمه وقصته الكاملة...
+                  </p>
+                </div>
+
                 <div class="winner-actions">
                   <a href="CinemaFox.apk" class="btn-primary-red btn-notice" download>شاهد على Android</a>
                   <a href="CinemaFox_Windows_Setup.exe" class="btn-outline-dark btn-notice btn-pc" download>شاهد على Windows</a>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Recent Spins History -->
-          <div class="wheel-history-card">
-            <div class="history-head">
-              <span>آخر الترشيحات التي ظهرت لك</span>
-              <span class="history-count" id="historyCount">0 ترشيح</span>
-            </div>
-            <div class="history-chips" id="historyChips">
-              <span class="history-empty">لم تقم بلفّ العجلة بعد — جرّب الآن!</span>
+            <!-- Auto-Next-Spin Progress Bar -->
+            <div class="auto-spin-progress-track" aria-hidden="true">
+              <div class="auto-spin-progress-fill" id="autoSpinProgress"></div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ===================================================
-       SECTION 2: LONG-FORM CINEMA BLOG ARTICLES
-       =================================================== -->
-  <section class="blog-section" id="articles">
-    <div class="container">
-      <div class="section-tag-red">مدونة سينما فوكس</div>
-      <div class="blog-header-row">
-        <div>
-          <h2 class="section-title">مقالات طويلة ومراجعات سينمائية معمّقة.</h2>
-          <p class="section-subtitle">قراءات وتحليلات مفصّلة لأعظم المسلسلات والأفلام والأنمي والكرتون — اضغط على أي مقال لقراءته كاملاً.</p>
-        </div>
-        <div class="blog-filter-tabs">
-          <button class="blog-tab active" data-blog-cat="all">كل المقالات</button>
-          <button class="blog-tab" data-blog-cat="series">مسلسلات</button>
-          <button class="blog-tab" data-blog-cat="movies">أفلام</button>
-          <button class="blog-tab" data-blog-cat="anime">أنمي</button>
-          <button class="blog-tab" data-blog-cat="cartoon">كرتون</button>
-        </div>
-      </div>
-
-      <div class="blog-grid" id="blogGrid"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================
-       SECTION 3: 800 RECOMMENDATIONS ENCYCLOPEDIA
-       =================================================== -->
-  <section class="recs-section" id="catalog-800">
-    <div class="container">
-      <div class="recs-header-box">
-        <div>
-          <div class="section-tag-red">الموسوعة الكاملة</div>
-          <h2 class="section-title">دليل 800 ترشيح للمشاهدة</h2>
-          <p class="section-subtitle">200 فيلم • 200 مسلسل • 200 أنمي • 200 كرتون — ابحث، فلتر، أو ارجع للعجلة بالأعلى!</p>
-        </div>
-        <a href="#wheel-section" class="btn-outline-dark btn-random-pick">
-          <span>ارجع للعجلة الدوارة ↑</span>
-        </a>
-      </div>
-
-      <div class="recs-toolbar">
-        <input type="search" id="recsSearchInput" class="recs-search-input" placeholder="ابحث باسم العمل، النوع، أو السنة ضمن 800 ترشيح..." aria-label="بحث في 800 ترشيح">
-        <div class="recs-filter-pills">
-          <button class="recs-pill active" data-recs-cat="all">الكل (800)</button>
-          <button class="recs-pill" data-recs-cat="movies">أفلام (200)</button>
-          <button class="recs-pill" data-recs-cat="series">مسلسلات (200)</button>
-          <button class="recs-pill" data-recs-cat="anime">أنمي (200)</button>
-          <button class="recs-pill" data-recs-cat="cartoon">كرتون (200)</button>
-        </div>
-      </div>
-
-      <div class="recs-status-bar" id="recsStatusBar">جاري تحميل 800 ترشيح...</div>
-      <div class="recs-grid" id="recsGrid"></div>
-
-      <div class="recs-load-more-wrap">
-        <button type="button" id="recsLoadMoreBtn" class="btn-outline-dark btn-load-more">عرض 24 ترشيحاً إضافياً</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Blog Full Article Reader Modal -->
-  <div class="blog-modal-overlay" id="blogModal" aria-hidden="true">
-    <div class="blog-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
-      <button type="button" class="blog-modal-close" id="blogModalClose" aria-label="إغلاق المقال">✕</button>
-      <div class="blog-modal-hero">
-        <img id="blogModalCover" src="" alt="" class="blog-modal-img">
-        <div class="blog-modal-hero-overlay"></div>
-        <div class="blog-modal-meta-top">
-          <span class="blog-cat-pill" id="blogModalCat"></span>
-          <span class="blog-meta-pill" id="blogModalReadTime"></span>
-          <span class="blog-meta-pill" id="blogModalRating"></span>
-        </div>
-      </div>
-      <div class="blog-modal-body">
-        <h2 id="blogModalTitle" class="blog-modal-title"></h2>
-        <p id="blogModalExcerpt" class="blog-modal-excerpt"></p>
-        <div id="blogModalContent" class="blog-modal-sections"></div>
-        <div class="blog-modal-picks" id="blogModalPicks"></div>
-        <div class="blog-modal-cta">
-          <a href="CinemaFox.apk" class="btn-primary-red btn-notice" download>شاهد هذا العمل على Android</a>
-          <a href="CinemaFox_Windows_Setup.exe" class="btn-outline-dark btn-notice btn-pc" download>شاهد على Windows</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer class="site-bottom-footer">
-    <div class="container footer-bar-inner">
-      <div class="footer-brand">
-        <img src="assets/images/logo.png" alt="سينما فوكس" class="footer-logo-img">
-        <span class="footer-brand-text">سينما فوكس — ماذا نشاهد اليوم؟</span>
-      </div>
-      <div class="footer-nav">
-        <a href="index.html">الصفحة الرئيسية</a>
-        <a href="#wheel-section">العجلة الدوارة</a>
-        <a href="#articles">المقالات الطويلة</a>
-        <a href="#catalog-800">800 ترشيح</a>
-        <a href="index.html#download">تحميل التطبيق</a>
-      </div>
-    </div>
-    <div class="container copyright-text">
-      جميع الحقوق محفوظة © 2026 سينما فوكس.
-    </div>
-  </footer>
+  </main>
 
   <script src="blog.js"></script>
 </body>
