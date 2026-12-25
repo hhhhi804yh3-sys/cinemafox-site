@@ -1,11 +1,11 @@
 /**
  * Cinema Fox — "ماذا نشاهد اليوم؟"
- * American Hollywood Movies ONLY • Endless Live Diversity via cinemafox-api.vercel.app
- * Auto-Spinning XL Wheel + Fun Upbeat Music & SFX + Real Poster, Rating & Arabic Story
+ * Pure American Hollywood Movies from Official Global IMDb/Cinemeta Catalog (v3-cinemeta.strem.io)
+ * Zero YouTube/Nollywood/Series • Instant 0ms Wheel • Auto-Spin • Fun Music & SFX • Arabic Story
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  const CINEMAFOX_API = 'https://cinemafox-api.vercel.app';
+  const CINEMETA_BASE = 'https://v3-cinemeta.strem.io/catalog/movie';
 
   // =========================================================================
   // 1. FUN UPBEAT MUSIC & SFX ENGINE (Auto-Start, No Mute Controls)
@@ -227,87 +227,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 3. ENDLESS AMERICAN HOLLYWOOD MOVIES ENGINE (Via cinemafox-api.vercel.app)
+  // 3. OFFICIAL GLOBAL IMDb / CINEMETA AMERICAN HOLLYWOOD MOVIES ENGINE
   // =========================================================================
-  const HOLLYWOOD_QUERIES = [
-    // Major Hollywood Actors & Actresses (guaranteed US English filmographies)
-    'Leonardo DiCaprio', 'Tom Cruise', 'Brad Pitt', 'Denzel Washington', 'Keanu Reeves',
-    'Robert De Niro', 'Al Pacino', 'Johnny Depp', 'Will Smith', 'Matt Damon',
-    'Christian Bale', 'Ryan Gosling', 'Jake Gyllenhaal', 'Scarlett Johansson', 'Tom Hanks',
-    'Morgan Freeman', 'Samuel L Jackson', 'Robert Downey Jr', 'Chris Hemsworth', 'Chris Evans',
-    'Hugh Jackman', 'Ryan Reynolds', 'Dwayne Johnson', 'Jason Statham', 'Vin Diesel',
-    'Nicolas Cage', 'Liam Neeson', 'Harrison Ford', 'Arnold Schwarzenegger', 'Sylvester Stallone',
-    'Bruce Willis', 'Mel Gibson', 'Russell Crowe', 'Joaquin Phoenix', 'Matthew McConaughey',
-    'Ben Affleck', 'Mark Wahlberg', 'George Clooney', 'Edward Norton', 'Ethan Hawke',
-    'Daniel Craig', 'Cillian Murphy', 'Timothee Chalamet', 'Margot Robbie', 'Emma Stone',
-    'Jennifer Lawrence', 'Natalie Portman', 'Anne Hathaway', 'Angelina Jolie', 'Charlize Theron',
-    'Emily Blunt', 'Florence Pugh', 'Meryl Streep', 'Sandra Bullock', 'Julia Roberts',
-    'Nicole Kidman', 'Cate Blanchett', 'Adam Sandler', 'Jim Carrey', 'Steve Carell',
-    'Ben Stiller', 'Owen Wilson', 'Will Ferrell', 'Jack Black', 'Eddie Murphy',
-    'Kevin Hart', 'Seth Rogen', 'Jonah Hill', 'Bradley Cooper', 'Channing Tatum',
-    'Chris Pratt', 'Tom Holland', 'Andrew Garfield', 'Robert Pattinson', 'Henry Cavill',
-    'Pedro Pascal', 'Oscar Isaac', 'Adam Driver', 'Austin Butler', 'Glen Powell',
-    'Michael B Jordan', 'Jamie Foxx', 'Idris Elba', 'Anthony Hopkins', 'Clint Eastwood',
-    'Jack Nicholson', 'Robin Williams', 'Dustin Hoffman', 'Gene Hackman', 'Kevin Costner',
-    'Kurt Russell', 'Jeff Bridges', 'Willem Dafoe', 'Gary Oldman', 'Colin Farrell',
-    'Ewan McGregor', 'Jude Law', 'Benedict Cumberbatch', 'Tom Hardy', 'Jason Momoa',
-    'Gerard Butler', 'Antonio Banderas', 'Javier Bardem', 'Benicio del Toro', 'Viggo Mortensen',
-    'John Travolta', 'Sean Penn', 'Woody Harrelson', 'Josh Brolin', 'Paul Rudd',
-    'Jeremy Renner', 'Mark Ruffalo', 'Bryan Cranston', 'Aaron Paul', 'Bob Odenkirk',
-    'Giancarlo Esposito', 'Mahershala Ali', 'Daniel Kaluuya', 'LaKeith Stanfield', 'John David Washington',
-    'Tim Robbins', 'Bill Murray', 'Chevy Chase', 'Gene Wilder', 'John Goodman',
-    'Tommy Lee Jones', 'Kevin Bacon', 'Val Kilmer', 'Michael Keaton', 'Alec Baldwin',
-    'Kirsten Dunst', 'Amy Adams', 'Jessica Chastain', 'Viola Davis', 'Octavia Spencer',
-    'Reese Witherspoon', 'Rachel McAdams', 'Halle Berry', 'Salma Hayek', 'Cameron Diaz',
-    'Drew Barrymore', 'Kate Winslet', 'Anya Taylor-Joy', 'Sydney Sweeney', 'Jenna Ortega',
-    'Michelle Pfeiffer', 'Sigourney Weaver', 'Jamie Lee Curtis', 'Jodie Foster', 'Winona Ryder',
-
-    // Major Hollywood Directors
-    'Christopher Nolan', 'Quentin Tarantino', 'Martin Scorsese', 'Steven Spielberg', 'Ridley Scott',
-    'James Cameron', 'Denis Villeneuve', 'David Fincher', 'Tim Burton', 'Guy Ritchie',
-    'Zack Snyder', 'Michael Bay', 'Francis Ford Coppola', 'Stanley Kubrick', 'Alfred Hitchcock',
-    'Wes Anderson', 'Jordan Peele', 'Ari Aster', 'Robert Eggers', 'Damien Chazelle',
-    'James Wan', 'Sam Raimi', 'Peter Jackson', 'George Lucas', 'Matt Reeves',
-    'Todd Phillips', 'Antoine Fuqua', 'Chad Stahelski', 'Matthew Vaughn', 'Edgar Wright',
-    'Ron Howard', 'Robert Zemeckis', 'Brian De Palma', 'Oliver Stone', 'Tony Scott',
-    'Michael Mann', 'Paul Thomas Anderson', 'Darren Aronofsky', 'spike lee', 'Clint Eastwood',
-    'Guillermo del Toro', 'M Night Shyamalan', 'Joss Whedon', 'Russo Brothers', 'Shawn Levy',
-
-    // Iconic US Franchises & Hollywood Themes
-    'Batman', 'Mission Impossible', 'Fast and Furious', 'James Bond', 'Marvel',
-    'Jurassic Park', 'Terminator', 'Alien', 'Predator', 'Rambo',
-    'Rocky', 'Die Hard', 'Bourne', 'John Wick', 'Matrix',
-    'Transformers', 'Star Wars', 'Indiana Jones', 'Pirates of the Caribbean', 'Lord of the Rings',
-    'Harry Potter', 'Avengers', 'Spider-Man', 'X-Men', 'Deadpool',
-    'Superman', 'Joker', 'Conjuring', 'Insidious', 'Scream',
-    'Halloween', 'Saw', 'Final Destination', 'Quiet Place', 'Hunger Games',
-    'Maze Runner', 'Oceans Eleven', 'Godfather', 'Scarface', 'Goodfellas',
-    'American', 'Hollywood', 'New York', 'Los Angeles', 'Texas',
-    'California', 'Chicago', 'Miami', 'Las Vegas', 'Wall Street',
-    'FBI', 'CIA', 'SWAT', 'Navy SEAL', 'Sheriff',
-    'Cowboy', 'Pentagon', 'White House', 'NASA', 'Apollo',
-    'Sniper', 'Assassin', 'Hitman', 'Gangster', 'Mafia',
-    'Cartel', 'Heist', 'Detective', 'Vengeance', 'Redemption',
-    'Outlaw', 'Bounty Hunter', 'Vegas', 'Manhattan', 'Brooklyn',
-    'Boston', 'Detroit', 'Atlanta', 'Seattle', 'Alaska',
-    'Gladiator', 'Troy', 'Spartan', 'Braveheart', 'Patriot',
-    'Top Gun', 'Creed', 'Equalizer', 'Taken', 'Sicario',
-    'Dune', 'Blade Runner', 'Mad Max', 'Fury Road', 'Interstellar',
-    'Oppenheimer', 'Inception', 'Shutter Island', 'Prisoners', 'Nightcrawler',
-    'Zodiac', 'Gone Girl', 'Fight Club', 'Se7en', 'Prestige',
-    'Memento', 'Tenet', 'Dunkirk', '1917', 'Hacksaw Ridge',
-    'Saving Private Ryan', 'Fury', 'Inglourious Basterds', 'Django', 'Hateful Eight',
-    'Pulp Fiction', 'Kill Bill', 'Reservoir Dogs', 'No Country for Old Men', 'There Will Be Blood',
-    'Knives Out', 'Baby Driver', 'Drive', 'Heat', 'Collateral',
-    'Casino', 'Irishman', 'Departed', 'Aviator', 'Wolf of Wall Street',
-    'Forrest Gump', 'Shawshank', 'Green Mile', 'Cast Away', 'Truman Show',
-    'Eternal Sunshine', 'Good Will Hunting', 'Dead Poets Society', 'Beautiful Mind', 'Whiplash',
-    'La La Land', 'Social Network', 'Moneyball', 'Big Short', 'Ford v Ferrari',
-    'Martian', 'Arrival', 'Gravity', 'Edge of Tomorrow', 'Ex Machina',
-    'Get Out', 'Us', 'Nope', 'Hereditary', 'Midsommar',
-    'It', 'Shining', 'Exorcist', 'Jaws', 'Thing'
-  ];
-
   const GENRE_AR_MAP = {
     Action: 'أكشن',
     Adventure: 'مغامرات',
@@ -325,145 +246,131 @@ document.addEventListener('DOMContentLoaded', () => {
     Biography: 'سيرة ذاتية',
     History: 'تاريخي',
     Sport: 'رياضة',
-    Family: 'عائلي',
-    Music: 'موسيقي',
-    Musical: 'موسيقي'
+    Family: 'عائلي'
   };
 
-  const BANNED_GENRES_RE = /\b(documentary|animation|anime|news|talk-show|reality-tv|short|adult|erotic|biography\s*short)\b/i;
-  const BANNED_TITLE_RE = /\b(season|s0\d|episode|anime|bollywood|hindi|tamil|telugu|malayalam|punjabi|korean|kdrama|cdrama|turkish|arabic|dubbed|subbed|porn|xxx|erotic|nude|sexology|sex|shit|fuck|stripper|playboy|lust|lesbian|bhabhi|making of|behind the scenes|documentary|trailer|blooper|interview|featurette|tribute|special|live at|concert|stand-up|comedy special)\b/i;
+  const HOLLYWOOD_GENRES = [
+    'Action', 'Adventure', 'Crime', 'Drama', 'Fantasy',
+    'Horror', 'Mystery', 'Romance', 'Sci-Fi', 'Thriller',
+    'War', 'Western', 'Comedy', 'Biography', 'History'
+  ];
+
+  const BANNED_GENRES = new Set([
+    'Animation', 'Anime', 'Documentary', 'Short', 'News',
+    'Talk-Show', 'Reality-TV', 'Game-Show', 'Adult', 'Music', 'Musical'
+  ]);
+  const BANNED_TEXT_RE = /\b(stand-up|comedy special|live at|concert|youtube|subscribe|nollywood|bollywood|porn|xxx|erotic|nudity|stripper|making of|behind the scenes)\b/i;
   const NON_LATIN_RE = /[^\u0000-\u024F\u2000-\u206F]/;
 
   const poolMap = new Map();
   let poolArray = [];
-  const usedQueryIdx = new Set();
-  const detailCache = new Map();
+  const usedPaths = new Set();
   const storyArCache = new Map();
 
-  function normalizeKey(title) {
-    return String(title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  }
-
-  function translateGenreString(genreStr) {
-    if (!genreStr) return 'سينما هوليوود';
-    const parts = String(genreStr)
-      .split(/[,•|\/]+/)
-      .map(s => s.trim())
-      .filter(Boolean);
-    if (parts.length === 0) return 'سينما هوليوود';
-    return parts
+  function translateGenres(genresArr) {
+    if (!Array.isArray(genresArr) || genresArr.length === 0) return 'سينما هوليوود';
+    return genresArr
       .slice(0, 3)
       .map(g => GENRE_AR_MAP[g] || g)
       .join(' • ');
   }
 
-  function isPureHollywoodMovie(item) {
-    if (!item || !item.title) return false;
-    // STRICTLY MOVIES ONLY — zero series!
-    if (item.isSeries === true) return false;
-    if (!item.poster) return false;
-    if (NON_LATIN_RE.test(item.title)) return false;
-    if (BANNED_TITLE_RE.test(item.title)) return false;
-    if (BANNED_GENRES_RE.test(item.genre || '')) return false;
-    const yr = parseInt(item.releaseYear || item.year || '0', 10);
+  function isOfficialUSMovie(meta) {
+    if (!meta || !meta.imdb_id || !meta.name) return false;
+    if (!String(meta.imdb_id).startsWith('tt')) return false;
+    // STRICTLY PRIMARY US PRODUCTION ONLY (official IMDb country field)
+    const country = String(meta.country || '').trim();
+    if (!country.startsWith('United States') && country !== 'USA') return false;
+    // Must have real IMDb description and poster
+    const desc = String(meta.description || '').trim();
+    if (desc.length < 25) return false;
+    if (!meta.poster) return false;
+    // Clean English title, no stand-up / adult / non-Hollywood junk
+    if (NON_LATIN_RE.test(meta.name)) return false;
+    if (BANNED_TEXT_RE.test(meta.name) || BANNED_TEXT_RE.test(desc)) return false;
+    // Exclude animation, documentaries, shorts, concerts
+    const genres = Array.isArray(meta.genres) ? meta.genres : [];
+    if (genres.length === 0) return false;
+    for (const g of genres) {
+      if (BANNED_GENRES.has(g)) return false;
+    }
+    // Quality & modern/classic Hollywood filter
+    const rt = parseFloat(meta.imdbRating || '0');
+    if (isNaN(rt) || rt < 5.8) return false;
+    const yr = parseInt(String(meta.releaseInfo || '').slice(0, 4), 10) || 0;
     if (yr > 0 && yr < 1975) return false;
-    const rt = Number(item.rating) || 0;
-    if (rt > 0 && rt < 5.8) return false;
     return true;
   }
 
-  function addMovieToPool(item) {
-    if (!isPureHollywoodMovie(item)) return;
-    const key = normalizeKey(item.title);
-    if (!key || poolMap.has(key)) return;
-    poolMap.set(key, item);
-    poolArray.push(item);
+  function addMetaToPool(meta) {
+    if (!isOfficialUSMovie(meta)) return;
+    if (poolMap.has(meta.imdb_id)) return;
+    const id = meta.imdb_id;
+    const movie = {
+      imdbId: id,
+      title: meta.name,
+      year: String(meta.releaseInfo || '').slice(0, 4) || '2024',
+      rating: parseFloat(meta.imdbRating).toFixed(1),
+      genres: meta.genres,
+      poster: `https://images.metahub.space/poster/medium/${id}/img`,
+      backdrop: meta.background || `https://images.metahub.space/background/medium/${id}/img`,
+      storyEn: String(meta.description || '').trim()
+    };
+    poolMap.set(id, movie);
+    poolArray.push(movie);
   }
 
-  async function harvestHollywoodQueries(batchSize = 5) {
+  function buildRandomCinemetaPath() {
+    const mode = Math.random();
+    if (mode < 0.30) {
+      // Top Popular IMDb Movies (skip 0 .. 2400 in steps of 50)
+      const skip = Math.floor(Math.random() * 48) * 50;
+      return skip === 0 ? 'top.json' : `top/skip=${skip}.json`;
+    }
+    if (mode < 0.55) {
+      // Top Rated IMDb Movies (skip 0 .. 5500 in steps of 50)
+      const skip = Math.floor(Math.random() * 110) * 50;
+      return skip === 0 ? 'imdbRating.json' : `imdbRating/skip=${skip}.json`;
+    }
+    if (mode < 0.80) {
+      // By Hollywood Genre (skip 0 .. 1100 in steps of 50)
+      const g = HOLLYWOOD_GENRES[Math.floor(Math.random() * HOLLYWOOD_GENRES.length)];
+      const skip = Math.floor(Math.random() * 22) * 50;
+      return skip === 0
+        ? `top/genre=${encodeURIComponent(g)}.json`
+        : `top/genre=${encodeURIComponent(g)}&skip=${skip}.json`;
+    }
+    // By Year (1985 .. 2025, skip 0 .. 300)
+    const yr = 1985 + Math.floor(Math.random() * 41);
+    const skip = Math.floor(Math.random() * 7) * 50;
+    return skip === 0
+      ? `year/genre=${yr}.json`
+      : `year/genre=${yr}&skip=${skip}.json`;
+  }
+
+  async function harvestGlobalMovies(batchCount = 4) {
     const tasks = [];
-    for (let i = 0; i < batchSize; i++) {
-      if (usedQueryIdx.size >= HOLLYWOOD_QUERIES.length) usedQueryIdx.clear();
-      let idx = Math.floor(Math.random() * HOLLYWOOD_QUERIES.length);
-      let guard = 0;
-      while (usedQueryIdx.has(idx) && guard < 40) {
-        idx = (idx + 1) % HOLLYWOOD_QUERIES.length;
-        guard++;
+    for (let i = 0; i < batchCount; i++) {
+      let path = buildRandomCinemetaPath();
+      let tries = 0;
+      while (usedPaths.has(path) && tries < 10) {
+        path = buildRandomCinemetaPath();
+        tries++;
       }
-      usedQueryIdx.add(idx);
-      const q = HOLLYWOOD_QUERIES[idx];
+      usedPaths.add(path);
 
       tasks.push(
-        fetch(`${CINEMAFOX_API}/api/search?q=${encodeURIComponent(q)}`)
+        fetch(`${CINEMETA_BASE}/${path}`)
           .then(r => (r.ok ? r.json() : null))
-          .then(d => {
-            if (d && Array.isArray(d.results)) {
-              d.results.forEach(addMovieToPool);
+          .then(data => {
+            if (data && Array.isArray(data.metas)) {
+              data.metas.forEach(addMetaToPool);
             }
           })
           .catch(() => {})
       );
     }
     await Promise.all(tasks);
-  }
-
-  async function harvestSimilarMovies(subjectId) {
-    if (!subjectId) return;
-    try {
-      const res = await fetch(`${CINEMAFOX_API}/api/similar?subjectId=${encodeURIComponent(subjectId)}`);
-      if (!res.ok) return;
-      const d = await res.json();
-      const list = d.results || d.items || d.data || [];
-      if (Array.isArray(list)) {
-        list.forEach(addMovieToPool);
-      }
-    } catch (_) {}
-  }
-
-  async function fetchMovieDetail(movie) {
-    if (!movie) return movie;
-    let sid = movie.subjectId || '';
-    let dPath = movie.detailPath || '';
-    if (!sid && movie.title) {
-      try {
-        const sRes = await fetch(`${CINEMAFOX_API}/api/search?q=${encodeURIComponent(movie.title)}`);
-        if (sRes.ok) {
-          const sJson = await sRes.json();
-          const match = (sJson.results || []).find(r => r && !r.isSeries && r.subjectId);
-          if (match) {
-            sid = match.subjectId;
-            dPath = match.detailPath || '';
-            movie.subjectId = sid;
-            movie.poster = match.poster || movie.poster;
-            movie.backdrop = match.backdrop || movie.backdrop;
-            movie.releaseYear = match.releaseYear || movie.releaseYear;
-            movie.rating = match.rating || movie.rating;
-            movie.genre = match.genre || movie.genre;
-          }
-        }
-      } catch (_) {}
-    }
-    if (!sid) return movie;
-    if (detailCache.has(sid)) return detailCache.get(sid);
-    try {
-      const res = await fetch(
-        `${CINEMAFOX_API}/api/detail?subjectId=${encodeURIComponent(sid)}&detailPath=${encodeURIComponent(dPath)}`
-      );
-      if (res.ok) {
-        const j = await res.json();
-        if (j && j.data) {
-          const merged = {
-            ...movie,
-            ...j.data,
-            poster: j.data.poster || movie.poster,
-            backdrop: j.data.backdrop || movie.backdrop || j.data.poster
-          };
-          detailCache.set(sid, merged);
-          return merged;
-        }
-      }
-    } catch (_) {}
-    return movie;
   }
 
   async function translateStoryToArabic(text) {
@@ -488,7 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 4. GIANT 16-SLICE AUTO-SPINNING WHEEL (Zero Repetition Across Spins)
+  // 4. GIANT 16-SLICE AUTO-SPINNING WHEEL (0ms Draw + Endless Diversity)
   // =========================================================================
   const wheelCanvas = document.getElementById('watchWheelCanvas');
   const wheelCtx = wheelCanvas ? wheelCanvas.getContext('2d') : null;
@@ -527,21 +434,16 @@ document.addEventListener('DOMContentLoaded', () => {
   function pickFreshWheelSegments() {
     if (poolArray.length === 0) return;
 
-    // Exclude movies already placed on the previous wheel or won recently
-    const prevTitles = new Set(wheelSegments.map(s => normalizeKey(s.title)));
-    let candidates = poolArray.filter(m => {
-      const k = normalizeKey(m.title);
-      return !shownHistory.has(k) && !prevTitles.has(k);
-    });
+    const prevIds = new Set(wheelSegments.map(s => s.imdbId || s.title));
+    let candidates = poolArray.filter(m => !shownHistory.has(m.imdbId) && !prevIds.has(m.imdbId));
     if (candidates.length < SLICE_COUNT) {
-      candidates = poolArray.filter(m => !shownHistory.has(normalizeKey(m.title)));
+      candidates = poolArray.filter(m => !shownHistory.has(m.imdbId));
     }
     if (candidates.length < SLICE_COUNT) {
       shownHistory.clear();
       candidates = poolArray;
     }
 
-    // Fisher-Yates shuffle sample of 16 completely fresh movies
     const copy = [...candidates];
     const picked = [];
     for (let i = 0; i < SLICE_COUNT && copy.length > 0; i++) {
@@ -655,20 +557,17 @@ document.addEventListener('DOMContentLoaded', () => {
   async function showWinnerMovie(movie) {
     const token = ++activeWinnerToken;
     if (!movie) return;
-    shownHistory.add(normalizeKey(movie.title));
+    if (movie.imdbId) shownHistory.add(movie.imdbId);
 
     const poster = movie.poster || 'assets/images/mystery_fox_poster.jpg';
     const backdrop = movie.backdrop || poster;
-    const year = movie.releaseYear || movie.year || '2024';
-    const ratingVal = Number(movie.rating);
-    const ratingStr = !isNaN(ratingVal) && ratingVal > 0 ? ratingVal.toFixed(1) : '7.8';
-    const genreAr = translateGenreString(movie.genre);
+    const genresAr = translateGenres(movie.genres);
 
     if (winnerStatusPill) winnerStatusPill.textContent = 'فيلم أمريكي';
-    if (winnerYearPill) winnerYearPill.textContent = year;
-    if (winnerRatingPill) winnerRatingPill.textContent = `★ ${ratingStr}`;
+    if (winnerYearPill) winnerYearPill.textContent = movie.year || '2024';
+    if (winnerRatingPill) winnerRatingPill.textContent = `★ ${movie.rating || '7.8'}`;
     if (winnerTitle) winnerTitle.textContent = movie.title;
-    if (winnerMeta) winnerMeta.textContent = `${genreAr} • ${year}`;
+    if (winnerMeta) winnerMeta.textContent = `${genresAr} • ${movie.year || '2024'}`;
     if (winnerPosterImg) {
       winnerPosterImg.onerror = () => {
         winnerPosterImg.onerror = null;
@@ -689,36 +588,13 @@ document.addEventListener('DOMContentLoaded', () => {
       winnerCard.classList.add('winner-flash');
     }
 
-    const details = await fetchMovieDetail(movie);
-    if (token !== activeWinnerToken || !details) return;
-
-    const finalPoster = details.poster || poster;
-    const finalBackdrop = details.backdrop || finalPoster;
-    const finalYear = details.releaseYear || year;
-    const finalRating = Number(details.rating);
-    const finalRatingStr = !isNaN(finalRating) && finalRating > 0 ? finalRating.toFixed(1) : ratingStr;
-    const finalGenreAr = translateGenreString(details.genre || movie.genre);
-
-    if (winnerYearPill) winnerYearPill.textContent = finalYear;
-    if (winnerRatingPill) winnerRatingPill.textContent = `★ ${finalRatingStr}`;
-    if (winnerTitle) winnerTitle.textContent = details.title || movie.title;
-    if (winnerMeta) winnerMeta.textContent = `${finalGenreAr} • ${finalYear}`;
-    if (winnerPosterImg && finalPoster) winnerPosterImg.src = finalPoster;
-    if (stageBackdrop && finalBackdrop) stageBackdrop.style.backgroundImage = `url('${finalBackdrop}')`;
-
-    const rawSynopsis = (details.synopsis || '').trim();
-    if (rawSynopsis) {
-      const arStory = await translateStoryToArabic(rawSynopsis);
-      if (token === activeWinnerToken && winnerStory) {
-        winnerStory.textContent = arStory;
-      }
-    } else if (winnerStory) {
-      winnerStory.textContent = `فيلم أمريكي من تصنيف ${finalGenreAr} (${finalYear}) — خيار رائع لسهرة الليلة على سينما فوكس.`;
+    const arStory = await translateStoryToArabic(movie.storyEn || '');
+    if (token === activeWinnerToken && winnerStory) {
+      winnerStory.textContent = arStory || `فيلم أمريكي من تصنيف ${genresAr} (${movie.year}) — اختيار مميز لسهرة الليلة.`;
     }
 
-    // Continuously expand pool with fresh random Hollywood queries + similar US movies
-    harvestSimilarMovies(details.subjectId);
-    harvestHollywoodQueries(3);
+    // Quietly fetch fresh IMDb/Cinemeta slices so catalog keeps expanding endlessly
+    harvestGlobalMovies(3);
   }
 
   function spinTheWheel(refreshSlices = true) {
@@ -810,31 +686,36 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', applyMobileRules);
 
   // =========================================================================
-  // 5. STARTUP: DRAW WHEEL AT 0ms INSTANTLY, THEN HARVEST HOLLYWOOD LIVE!
+  // 5. STARTUP: DRAW WHEEL AT 0ms + LOAD OFFICIAL GLOBAL IMDb MOVIES
   // =========================================================================
-  const INSTANT_SEED_TITLES = [
-    'The Dark Knight', 'Inception', 'Interstellar', 'Oppenheimer',
-    'Gladiator', 'Django Unchained', 'Shutter Island', 'The Departed',
-    'The Wolf of Wall Street', 'Fight Club', 'Se7en', 'The Matrix',
-    'Mad Max: Fury Road', 'John Wick', 'Top Gun: Maverick', 'Prisoners'
+  const INSTANT_SEED = [
+    { imdbId: 'tt0468569', title: 'The Dark Knight', year: '2008', rating: '9.0', genres: ['Action', 'Crime', 'Drama'], poster: 'https://images.metahub.space/poster/medium/tt0468569/img', backdrop: 'https://images.metahub.space/background/medium/tt0468569/img', storyEn: 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.' },
+    { imdbId: 'tt1375666', title: 'Inception', year: '2010', rating: '8.8', genres: ['Action', 'Adventure', 'Sci-Fi'], poster: 'https://images.metahub.space/poster/medium/tt1375666/img', backdrop: 'https://images.metahub.space/background/medium/tt1375666/img', storyEn: 'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.' },
+    { imdbId: 'tt0816692', title: 'Interstellar', year: '2014', rating: '8.7', genres: ['Adventure', 'Drama', 'Sci-Fi'], poster: 'https://images.metahub.space/poster/medium/tt0816692/img', backdrop: 'https://images.metahub.space/background/medium/tt0816692/img', storyEn: 'When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot is tasked to pilot a spacecraft to find a new planet for humans.' },
+    { imdbId: 'tt15398776', title: 'Oppenheimer', year: '2023', rating: '8.4', genres: ['Biography', 'Drama', 'History'], poster: 'https://images.metahub.space/poster/medium/tt15398776/img', backdrop: 'https://images.metahub.space/background/medium/tt15398776/img', storyEn: 'The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.' },
+    { imdbId: 'tt0172495', title: 'Gladiator', year: '2000', rating: '8.5', genres: ['Action', 'Adventure', 'Drama'], poster: 'https://images.metahub.space/poster/medium/tt0172495/img', backdrop: 'https://images.metahub.space/background/medium/tt0172495/img', storyEn: 'A former Roman General sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.' },
+    { imdbId: 'tt1853728', title: 'Django Unchained', year: '2012', rating: '8.5', genres: ['Drama', 'Western'], poster: 'https://images.metahub.space/poster/medium/tt1853728/img', backdrop: 'https://images.metahub.space/background/medium/tt1853728/img', storyEn: 'With the help of a German bounty-hunter, a freed slave sets out to rescue his wife from a brutal plantation owner in Mississippi.' },
+    { imdbId: 'tt1130884', title: 'Shutter Island', year: '2010', rating: '8.2', genres: ['Mystery', 'Thriller'], poster: 'https://images.metahub.space/poster/medium/tt1130884/img', backdrop: 'https://images.metahub.space/background/medium/tt1130884/img', storyEn: 'Teddy Daniels and Chuck Aule, two US marshals, are sent to an asylum on a remote island in order to investigate the disappearance of a patient.' },
+    { imdbId: 'tt0407887', title: 'The Departed', year: '2006', rating: '8.5', genres: ['Crime', 'Drama', 'Thriller'], poster: 'https://images.metahub.space/poster/medium/tt0407887/img', backdrop: 'https://images.metahub.space/background/medium/tt0407887/img', storyEn: 'An undercover cop and a mole in the police attempt to identify each other while infiltrating an Irish gang in South Boston.' },
+    { imdbId: 'tt0993846', title: 'The Wolf of Wall Street', year: '2013', rating: '8.2', genres: ['Biography', 'Comedy', 'Crime'], poster: 'https://images.metahub.space/poster/medium/tt0993846/img', backdrop: 'https://images.metahub.space/background/medium/tt0993846/img', storyEn: 'Based on the true story of Jordan Belfort, from his rise to a wealthy stock-broker living the high life to his fall involving crime and corruption.' },
+    { imdbId: 'tt0137523', title: 'Fight Club', year: '1999', rating: '8.8', genres: ['Drama'], poster: 'https://images.metahub.space/poster/medium/tt0137523/img', backdrop: 'https://images.metahub.space/background/medium/tt0137523/img', storyEn: 'An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into much more.' },
+    { imdbId: 'tt0114369', title: 'Se7en', year: '1995', rating: '8.6', genres: ['Crime', 'Drama', 'Mystery'], poster: 'https://images.metahub.space/poster/medium/tt0114369/img', backdrop: 'https://images.metahub.space/background/medium/tt0114369/img', storyEn: 'Two detectives, a rookie and a veteran, hunt a serial killer who uses the seven deadly sins as his motives.' },
+    { imdbId: 'tt0133093', title: 'The Matrix', year: '1999', rating: '8.7', genres: ['Action', 'Sci-Fi'], poster: 'https://images.metahub.space/poster/medium/tt0133093/img', backdrop: 'https://images.metahub.space/background/medium/tt0133093/img', storyEn: 'When a beautiful stranger leads computer hacker Neo to a forbidding underworld, he discovers the shocking truth about the life he knows.' },
+    { imdbId: 'tt1392190', title: 'Mad Max: Fury Road', year: '2015', rating: '8.1', genres: ['Action', 'Adventure', 'Sci-Fi'], poster: 'https://images.metahub.space/poster/medium/tt1392190/img', backdrop: 'https://images.metahub.space/background/medium/tt1392190/img', storyEn: 'In a post-apocalyptic wasteland, a woman rebels against a tyrannical ruler in search for her homeland with the aid of a drifter named Max.' },
+    { imdbId: 'tt2911666', title: 'John Wick', year: '2014', rating: '7.4', genres: ['Action', 'Crime', 'Thriller'], poster: 'https://images.metahub.space/poster/medium/tt2911666/img', backdrop: 'https://images.metahub.space/background/medium/tt2911666/img', storyEn: 'An ex-hitman comes out of retirement to track down the gangsters who killed his dog and stole his car.' },
+    { imdbId: 'tt1745960', title: 'Top Gun: Maverick', year: '2022', rating: '8.2', genres: ['Action', 'Drama'], poster: 'https://images.metahub.space/poster/medium/tt1745960/img', backdrop: 'https://images.metahub.space/background/medium/tt1745960/img', storyEn: 'After thirty years, Maverick is still pushing the envelope as a top naval aviator, confronting ghosts of his past when leading TOP GUN graduates on a dangerous mission.' },
+    { imdbId: 'tt1392214', title: 'Prisoners', year: '2013', rating: '8.2', genres: ['Crime', 'Drama', 'Mystery'], poster: 'https://images.metahub.space/poster/medium/tt1392214/img', backdrop: 'https://images.metahub.space/background/medium/tt1392214/img', storyEn: 'When Keller Dover’s daughter and her friend go missing, he takes matters into his own hands as the police pursue multiple leads.' }
   ];
 
-  // Draw the full 16-slice wheel synchronously at 0ms so it is NEVER blank!
-  wheelSegments = INSTANT_SEED_TITLES.map(t => ({
-    title: t,
-    releaseYear: '2024',
-    rating: 8.5,
-    genre: 'Action,Drama',
-    poster: 'assets/images/mystery_fox_poster.jpg',
-    isSeries: false
-  }));
+  // Draw the full 16-slice wheel synchronously at 0ms
+  wheelSegments = [...INSTANT_SEED];
   drawWheel(currentAngle);
 
-  async function initHollywoodWheel() {
-    // Wait up to 900ms for the first live batch, then spin immediately with fresh movies
+  async function initGlobalWheel() {
+    // Load 5 random official IMDb/Cinemeta slices (~150+ pure US Hollywood movies in <1s)
     await Promise.race([
-      harvestHollywoodQueries(6),
-      new Promise(r => setTimeout(r, 900))
+      harvestGlobalMovies(5),
+      new Promise(r => setTimeout(r, 1100))
     ]);
 
     if (poolArray.length >= SLICE_COUNT) {
@@ -842,16 +723,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     spinTheWheel(false);
 
-    // Keep harvesting more random Hollywood batches continuously in background
-    harvestHollywoodQueries(6).then(() => {
-      if (!isSpinning && poolArray.length >= SLICE_COUNT && shownHistory.size === 0) {
-        pickFreshWheelSegments();
-      }
-    });
-    setTimeout(() => harvestHollywoodQueries(6), 3000);
-    setTimeout(() => harvestHollywoodQueries(6), 7000);
-    setTimeout(() => harvestHollywoodQueries(6), 13000);
+    // Keep harvesting more official IMDb US movie pages quietly in background
+    setTimeout(() => harvestGlobalMovies(5), 2500);
+    setTimeout(() => harvestGlobalMovies(5), 6500);
+    setTimeout(() => harvestGlobalMovies(5), 12000);
   }
 
-  initHollywoodWheel();
+  initGlobalWheel();
 });
